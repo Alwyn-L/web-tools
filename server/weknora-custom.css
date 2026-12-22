@@ -1,0 +1,324 @@
+/* WeKnora 嵌入页样式覆盖：由 server/weknora-proxy.js 注入到代理后的 /embed 页面 */
+
+:root {
+  --embed-primary: #3370ff;
+}
+
+.embed-page {
+  --embed-primary: #3370ff;
+  background:
+    radial-gradient(900px 420px at 50% -10%, rgba(51, 112, 255, 0.08), transparent 70%),
+    linear-gradient(180deg, #f8faff 0%, #ffffff 26%, #ffffff 100%) !important;
+}
+
+/* 顶部栏 */
+.embed-header {
+  padding: 14px 20px !important;
+  border-bottom: 1px solid #edf1f7 !important;
+  background: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(10px);
+}
+
+.embed-header__badge {
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 12px !important;
+  background: linear-gradient(135deg, #eaf1ff 0%, #f4f8ff 100%) !important;
+  color: #3370ff !important;
+}
+
+.embed-header__title {
+  font-size: 16px !important;
+  letter-spacing: 0.2px;
+}
+
+.embed-header__action {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px !important;
+}
+
+.embed-header__action:hover {
+  background: #f2f6ff !important;
+}
+
+/* 对话内容区 */
+.embed-chat__messages {
+  max-width: 960px !important;
+  padding: 18px 20px 8px !important;
+  gap: 18px !important;
+}
+
+.embed-chat__scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.embed-chat__scroll::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: #d7e0ed;
+}
+
+.embed-chat__scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 欢迎语气泡 */
+.embed-welcome-bubble {
+  padding-top: 2px;
+}
+
+.embed-welcome-bubble__text {
+  max-width: min(90%, 640px) !important;
+  padding: 12px 16px !important;
+  border: 1px solid #dfeaff !important;
+  border-radius: 4px 16px 16px 16px !important;
+  background: linear-gradient(135deg, #f5f9ff 0%, #eef5ff 100%) !important;
+  box-shadow: 0 2px 10px rgba(51, 112, 255, 0.06) !important;
+  color: #243044 !important;
+  font-size: 14px !important;
+  line-height: 1.65 !important;
+}
+
+/* 推荐问题：居中标题 + 流式换行的胶囊按钮 */
+.embed-suggested {
+  width: 100%;
+  margin: 4px 0 8px;
+}
+
+.embed-suggested .embed-suggested__title {
+  margin: 0 0 14px !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: #8a93a3 !important;
+  text-align: center !important;
+}
+
+.embed-suggested .embed-suggested__grid {
+  display: flex !important;
+  flex-flow: row wrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  width: 100%;
+}
+
+.embed-suggested .embed-suggested__card {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: auto !important;
+  max-width: 100%;
+  padding: 9px 16px !important;
+  border: 1px solid #e3e8f0 !important;
+  border-radius: 10px !important;
+  background: #ffffff !important;
+  color: #2f3542;
+  line-height: 1.35 !important;
+  text-align: center !important;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+  transition:
+    border-color 0.18s ease,
+    color 0.18s ease,
+    background-color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.18s ease !important;
+}
+
+.embed-suggested .embed-suggested__card:hover {
+  border-color: #3370ff !important;
+  background: #f5f8ff !important;
+  color: #3370ff !important;
+  box-shadow: 0 4px 12px rgba(51, 112, 255, 0.14) !important;
+  transform: translateY(-1px);
+}
+
+.embed-suggested .embed-suggested__card:active {
+  transform: translateY(0);
+}
+
+.embed-suggested .embed-suggested__text {
+  font-size: 13px !important;
+  line-height: 1.35 !important;
+  color: inherit !important;
+  white-space: normal;
+}
+
+.embed-suggested .embed-suggested__card--skeleton {
+  width: 168px !important;
+  height: 38px !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  background: linear-gradient(90deg, #f0f2f5 25%, #e6eaf0 37%, #f0f2f5 63%) !important;
+  background-size: 200% 100% !important;
+  animation: weknora-chip-shimmer 1.3s linear infinite !important;
+  transform: none !important;
+}
+
+@keyframes weknora-chip-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* 输入区 */
+.embed-chat__input {
+  padding: 10px 20px 18px !important;
+}
+
+.embed-input-box,
+.embed-chat__input .prompt-dock {
+  max-width: 960px !important;
+}
+
+.embed-input-box {
+  border: 1px solid #e1e7f0 !important;
+  border-radius: 16px !important;
+  background: #ffffff !important;
+  box-shadow:
+    0 6px 20px rgba(15, 23, 42, 0.06),
+    0 1px 2px rgba(15, 23, 42, 0.04) !important;
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease !important;
+}
+
+.embed-input-box:focus-within {
+  border-color: #8fb0ff !important;
+  box-shadow:
+    0 0 0 4px rgba(51, 112, 255, 0.1),
+    0 8px 24px rgba(15, 23, 42, 0.08) !important;
+}
+
+.embed-input-box__textarea .t-textarea__inner {
+  padding: 14px 16px 56px !important;
+  color: #1f2937 !important;
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+}
+
+.embed-input-box__textarea .t-textarea__inner::placeholder {
+  color: #98a2b3 !important;
+}
+
+.embed-input-box__bar {
+  left: 14px !important;
+  right: 14px !important;
+  bottom: 12px !important;
+}
+
+.embed-input-box__controls,
+.embed-input-box__actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.embed-input-box__actions {
+  margin-left: auto;
+}
+
+.embed-control-btn {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 10px !important;
+  background: #f4f7fb !important;
+  color: #5b677a !important;
+  transition:
+    background-color 0.16s ease,
+    color 0.16s ease !important;
+}
+
+.embed-control-btn:hover {
+  background: #e8f0ff !important;
+  color: #3370ff !important;
+}
+
+.embed-control-btn.active {
+  background: #e8f0ff !important;
+  color: #3370ff !important;
+}
+
+.embed-send-btn {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 10px !important;
+  background: linear-gradient(135deg, #3370ff 0%, #5b8cff 100%) !important;
+  box-shadow: 0 4px 10px rgba(51, 112, 255, 0.28) !important;
+  transition:
+    transform 0.16s ease,
+    box-shadow 0.16s ease,
+    opacity 0.16s ease !important;
+}
+
+.embed-send-btn:hover:not(.disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(51, 112, 255, 0.34) !important;
+  filter: none !important;
+}
+
+.embed-send-btn.disabled {
+  background: #dbe4f5 !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+}
+
+.embed-send-btn img {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+.embed-stop-btn {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 10px !important;
+  background: #f1f4f9 !important;
+  color: #475569 !important;
+}
+
+/* 附件与文件选择 */
+.embed-hidden-file-input {
+  display: none !important;
+}
+
+.embed-input-box__files,
+.embed-input-box__images {
+  padding: 12px 14px 0 !important;
+  gap: 8px !important;
+}
+
+.embed-file-chip {
+  gap: 6px !important;
+  padding: 6px 10px !important;
+  border: 1px solid #e1e9ff !important;
+  border-radius: 9px !important;
+  background: #f4f8ff !important;
+  color: #33415c !important;
+  font-size: 12px !important;
+}
+
+.embed-file-chip__name {
+  max-width: 180px;
+}
+
+.embed-file-chip__remove {
+  display: inline-flex;
+  align-items: center;
+  color: #94a3b8 !important;
+}
+
+.embed-file-chip__remove:hover {
+  color: #ef4444 !important;
+}
+
+.embed-image-thumb {
+  width: 64px !important;
+  height: 64px !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 10px !important;
+}
