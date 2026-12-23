@@ -1,3 +1,5 @@
 node_modules
 dist
 *.local
+apps/commit-hub/config/gitlab.json
+apps/commit-hub/data/

@@ -1,0 +1,16 @@
+{
+  "gitlabUrl": "http://gitlab.example.com",
+  "token": "glpat-xxxxxxxxxxxxxxxxxxxx",
+  "pollIntervalSeconds": 300,
+  "maxPagesPerProject": 5,
+  "projects": [
+    {
+      "id": "team-a/tms-backend",
+      "name": "TMS 后端"
+    },
+    {
+      "id": "team-b/mms-frontend",
+      "name": "MMS 前端"
+    }
+  ]
+}

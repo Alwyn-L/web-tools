@@ -1,2 +1,92 @@
 # web-tools
-前端页面通用
+
+前端页面通用，采用 npm workspaces 管理多个 Vue 子项目。
+
+## 目录结构
+
+```text
+web-tools/
+├── package.json          # 根工作区配置与统一脚本
+└── apps/
+    ├── weknora-embed/    # WeKnora 网页嵌入（端口 8896）
+    ├── mock-project/     # 调试文档中心（端口 8897）
+    └── commit-hub/       # GitLab 提交汇总中心（端口 8898）
+```
+
+## 启动命令
+
+在项目根目录执行：
+
+```powershell
+# 如当前终端未配置 Node 环境变量，先执行（PowerShell）
+$env:Path = "E:\soft\work\nodejs;$env:Path"
+
+# 安装依赖
+npm install
+
+# 启动默认子项目（apps/weknora-embed）
+npm run dev
+
+# 也可以显式指定子项目
+npm run dev:weknora-embed
+
+# 启动调试文档中心（apps/mock-project）
+npm run dev:mock-project
+
+# 启动提交汇总中心（apps/commit-hub）
+npm run dev:commit-hub
+
+# 构建所有子项目
+npm run build
+
+# 预览生产构建（weknora-embed）
+npm run preview
+# 或
+npm start
+
+# 预览 mock-project 生产构建
+npm run preview:mock-project
+
+# 预览 commit-hub 生产构建
+npm run preview:commit-hub
+```
+
+启动后访问：
+
+- WeKnora 嵌入页：`http://10.20.31.63:8896/`
+- Mock Docs 调试文档：`http://10.20.31.63:8897/`
+- Commit Hub 提交汇总：`http://10.20.31.63:8898/`
+
+## 子项目说明
+
+- `apps/weknora-embed`：WeKnora 智能助手嵌入页
+  - 开发/预览端口：`8896`
+  - 嵌入代理与 Webhook 服务位于 `apps/weknora-embed/server/`
+  - Logo 与背景图可替换 `apps/weknora-embed/public/brand/` 下的 `logo.jpg`、`background.jpg`
+  - 嵌入页样式覆盖位于 `apps/weknora-embed/server/weknora-custom.css`
+
+- `apps/mock-project`：Mock Docs 调试文档中心
+  - 开发/预览端口：`8897`
+  - 支持按目录树集中管理 Markdown 调试文档，在线预览与编辑
+  - 文档与目录直接保存在 `apps/mock-project/docs/` 下，可按目录结构手动新建、保存、删除
+  - 默认所有访客为只读模式，仅可查看文档；点击侧边栏「编辑解锁」输入管理口令后，当前浏览器才可编辑、新建、重命名、删除
+  - 管理口令配置在 `apps/mock-project/server/admin-config.js`，也可通过环境变量 `MOCK_DOCS_ADMIN_TOKEN` 覆盖
+  - 所有写操作接口均由后端校验管理口令，未解锁时返回 401
+  - 文件系统接口位于 `apps/mock-project/server/docs-api.js`
+
+- `apps/commit-hub`：Commit Hub GitLab 提交汇总中心
+  - 开发/预览端口：`8898`
+  - 「提交记录」视图同样仅显示当前登录账号的提交记录，按项目汇总，支持项目切换、搜索、作者/时间筛选、提交详情展开
+  - 定时轮询自动同步 + 页面「立即同步 GitLab」手动同步
+  - 配置方式：复制模板并编辑 `apps/commit-hub/config/gitlab.json`
+    - 模板：`apps/commit-hub/config/gitlab.example.json`
+    - 字段：`gitlabUrl`、`token`、`pollIntervalSeconds`、`maxPagesPerProject`、`projects`（`id` 支持项目 ID 或 `group/project` 路径，`name` 为展示名称）
+    - 可选 `currentUser`：显式绑定当前账号（`{ "name": "张三", "emails": ["zhangsan@example.com"] }`）；未配置时自动使用 GitLab Token 调用 `/api/v4/user` 识别当前登录账号
+    - 也支持环境变量覆盖：`GITLAB_URL`、`GITLAB_TOKEN`、`GITLAB_PROJECTS`（格式 `id|名称,id|名称`）、`GITLAB_POLL_INTERVAL`、`COMMIT_HUB_USER_EMAIL`、`COMMIT_HUB_USER_NAME`
+  - 本地数据保存在 `apps/commit-hub/data/store.json`
+  - 「周统计」视图仅统计当前登录账号的提交记录：按自然周（周一 00:00:00 至周日 23:59:59）倒序排列（最近的在前面），展示每周提交数、每日分布、代码增删、项目分布与提交明细，并自动补齐空白周
+  - 通用接口：`GET /api/commits/stats` 获取当前账号周统计；`POST /api/commits/ingest` 可主动推送提交记录（设置 `COMMITS_INGEST_TOKEN` 后需携带 `X-Ingest-Token`）；`GET /api/commits/data` 查询汇总数据；`POST /api/commits/sync` 手动触发同步
+  - 单元测试：`npm run test -w @web-tools/commit-hub`（覆盖跨月周、跨年周、账号过滤、空白周、每日分布与代码量统计）
+  - 后端实现位于 `apps/commit-hub/server/commits-api.js`，周统计算法位于 `apps/commit-hub/server/weekly-stats.js`
+
+后续新增子项目：在 `apps/` 下新建目录并提供独立 `package.json` 即可自动纳入 workspace。

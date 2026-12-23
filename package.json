@@ -1,19 +1,19 @@
 {
-  "name": "weknora-embed",
+  "name": "web-tools",
   "private": true,
   "version": "1.0.0",
-  "type": "module",
+  "workspaces": [
+    "apps/*"
+  ],
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
-    "start": "vite preview"
-  },
-  "dependencies": {
-    "vue": "^3.5.48"
-  },
-  "devDependencies": {
-    "@vitejs/plugin-vue": "^6.1.2",
-    "vite": "^8.4.4"
+    "dev": "npm run dev -w @web-tools/weknora-embed",
+    "dev:weknora-embed": "npm run dev -w @web-tools/weknora-embed",
+    "dev:mock-project": "npm run dev -w @web-tools/mock-project",
+    "dev:commit-hub": "npm run dev -w @web-tools/commit-hub",
+    "build": "npm run build --workspaces --if-present",
+    "preview": "npm run preview -w @web-tools/weknora-embed",
+    "preview:mock-project": "npm run preview -w @web-tools/mock-project",
+    "preview:commit-hub": "npm run preview -w @web-tools/commit-hub",
+    "start": "npm run preview -w @web-tools/weknora-embed"
   }
 }
