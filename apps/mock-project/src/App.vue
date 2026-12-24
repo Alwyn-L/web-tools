@@ -5,6 +5,13 @@ import TreeNode from './components/TreeNode.vue'
 import MarkdownView from './components/MarkdownView.vue'
 import { docsApi, getAdminToken, saveAdminToken } from './api.js'
 
+const BACKGROUND_STORAGE_KEY = 'mock-docs-background'
+const BACKGROUNDS = [
+  { id: 'aurora', name: '流光蓝韵', url: '/backgrounds/bg-aurora.jpg' },
+  { id: 'circuit', name: '星链矩阵', url: '/backgrounds/bg-circuit.jpg' },
+  { id: 'glass', name: '玻璃波浪', url: '/backgrounds/bg-glass.jpg' }
+]
+
 const tree = ref({ name: '文档库', path: '', children: [] })
 const treeLoading = ref(false)
 const selectedDocPath = ref('')
@@ -23,6 +30,11 @@ const renameDialog = ref(null)
 const renameInput = ref(null)
 const renaming = ref(false)
 const isAdmin = ref(false)
+const activeBackgroundId = ref(BACKGROUNDS[0].id)
+const docScrollRef = ref(null)
+const tocHeadings = ref([])
+const activeHeadingId = ref('')
+let scrollRaf = null
 const authDialog = ref(false)
 const authInput = ref(null)
 const authToken = ref('')
@@ -31,6 +43,34 @@ const verifying = ref(false)
 let toastTimer = null
 
 const totalDocCount = computed(() => countDocs(tree.value.children))
+const activeBackground = computed(
+  () =>
+    BACKGROUNDS.find((item) => item.id === activeBackgroundId.value) ||
+    BACKGROUNDS[0]
+)
+
+function selectBackground(id) {
+  if (!BACKGROUNDS.some((item) => item.id === id)) {
+    return
+  }
+  activeBackgroundId.value = id
+  try {
+    localStorage.setItem(BACKGROUND_STORAGE_KEY, id)
+  } catch {
+    // 忽略本地存储不可用的情况
+  }
+}
+
+function restoreBackground() {
+  try {
+    const stored = localStorage.getItem(BACKGROUND_STORAGE_KEY)
+    if (stored && BACKGROUNDS.some((item) => item.id === stored)) {
+      activeBackgroundId.value = stored
+    }
+  } catch {
+    // 忽略本地存储不可用的情况
+  }
+}
 const currentDocNode = computed(() =>
   currentDoc.value
     ? { type: 'doc', name: currentDoc.value.name, path: currentDoc.value.path }
@@ -81,6 +121,73 @@ const renamePreviewPath = computed(() => {
   }
   return parent ? `${parent}/${name}` : name
 })
+const tocRootLevel = computed(() => {
+  if (!tocHeadings.value.length) {
+    return 1
+  }
+  return Math.min(...tocHeadings.value.map((item) => item.level))
+})
+const showToc = computed(
+  () => Boolean(currentDoc.value) && !editing.value && tocHeadings.value.length > 0
+)
+
+function tocIndent(level) {
+  return `${(Math.max(1, level) - tocRootLevel.value) * 14 + 10}px`
+}
+
+function handleHeadings(headings) {
+  tocHeadings.value = headings || []
+  activeHeadingId.value = tocHeadings.value[0]?.id || ''
+}
+
+function scrollToHeading(id) {
+  const scroller = docScrollRef.value
+  if (!scroller || !id) {
+    return
+  }
+  const target = scroller.querySelector(`#${id}`)
+  if (!target) {
+    return
+  }
+  const top =
+    target.getBoundingClientRect().top -
+    scroller.getBoundingClientRect().top +
+    scroller.scrollTop -
+    16
+  scroller.scrollTo({ top: Math.max(0, top), behavior: 'smooth' })
+  activeHeadingId.value = id
+}
+
+function updateActiveHeading() {
+  const scroller = docScrollRef.value
+  if (!scroller || !tocHeadings.value.length) {
+    return
+  }
+  const containerTop = scroller.getBoundingClientRect().top
+  let currentId = tocHeadings.value[0].id
+  for (const heading of tocHeadings.value) {
+    const el = scroller.querySelector(`#${heading.id}`)
+    if (!el) {
+      continue
+    }
+    if (el.getBoundingClientRect().top - containerTop <= 120) {
+      currentId = heading.id
+    } else {
+      break
+    }
+  }
+  activeHeadingId.value = currentId
+}
+
+function handleDocScroll() {
+  if (scrollRaf) {
+    return
+  }
+  scrollRaf = window.requestAnimationFrame(() => {
+    scrollRaf = null
+    updateActiveHeading()
+  })
+}
 
 function countDocs(nodes) {
   return (nodes || []).reduce(
@@ -228,6 +335,8 @@ async function loadTree() {
 
 async function loadDoc(path, { openEdit = false } = {}) {
   docLoading.value = true
+  tocHeadings.value = []
+  activeHeadingId.value = ''
   try {
     const data = await docsApi.getFile(path)
     currentDoc.value = data
@@ -546,6 +655,7 @@ function handleKeydown(event) {
 
 onMounted(() => {
   window.addEventListener('keydown', handleKeydown)
+  restoreBackground()
   loadTree()
   verifyStoredAdmin()
 })
@@ -555,11 +665,18 @@ onBeforeUnmount(() => {
   if (toastTimer) {
     clearTimeout(toastTimer)
   }
+  if (scrollRaf) {
+    window.cancelAnimationFrame(scrollRaf)
+    scrollRaf = null
+  }
 })
 </script>
 
 <template>
-  <div class="app-shell">
+  <div
+    class="app-shell"
+    :style="{ '--app-bg-image': `url(${activeBackground.url})` }"
+  >
     <aside class="sidebar">
       <div class="brand">
         <div class="brand-mark">
@@ -655,6 +772,22 @@ onBeforeUnmount(() => {
             <span>编辑解锁</span>
           </button>
         </div>
+        <div class="bg-switcher">
+          <span class="bg-switcher-label">背景</span>
+          <div class="bg-options">
+            <button
+              v-for="background in BACKGROUNDS"
+              :key="background.id"
+              type="button"
+              class="bg-option"
+              :class="{ active: activeBackgroundId === background.id }"
+              :title="`${background.name}（可替换 public/backgrounds 下同名图片）`"
+              :aria-label="background.name"
+              :style="{ backgroundImage: `url(${background.url})` }"
+              @click="selectBackground(background.id)"
+            ></button>
+          </div>
+        </div>
         <div class="footer-path">保存目录：apps/mock-project/docs</div>
       </footer>
     </aside>
@@ -717,26 +850,59 @@ onBeforeUnmount(() => {
           </div>
         </header>
 
-        <div class="doc-scroll" :class="{ 'editing-mode': editing }">
+        <div
+          ref="docScrollRef"
+          class="doc-scroll"
+          :class="{ 'editing-mode': editing }"
+          @scroll.passive="handleDocScroll"
+        >
           <div v-if="docLoading" class="doc-loading">
             <span class="spinner"></span>
             <span>正在打开文档…</span>
           </div>
-          <article v-else-if="currentDoc" class="doc-paper" :class="{ 'is-editing': editing }">
-            <div v-if="editing" class="editor-wrap">
-              <textarea
-                v-model="draft"
-                class="md-editor"
-                spellcheck="false"
-                placeholder="使用 Markdown 编写调试文档…"
-              ></textarea>
-              <div class="editor-status">
-                <span>支持 Markdown 语法 · 自动保存至对应目录</span>
-                <span>{{ draft.length }} 字符 · Ctrl + S 保存</span>
+          <div
+            v-else-if="currentDoc"
+            class="doc-layout"
+            :class="{ 'is-editing': editing }"
+          >
+            <aside v-if="showToc" class="doc-toc">
+              <div class="doc-toc-title">文档目录</div>
+              <nav class="doc-toc-list">
+                <button
+                  v-for="heading in tocHeadings"
+                  :key="heading.id"
+                  type="button"
+                  class="doc-toc-item"
+                  :class="{ active: activeHeadingId === heading.id }"
+                  :style="{ paddingLeft: tocIndent(heading.level) }"
+                  :title="heading.text"
+                  @click="scrollToHeading(heading.id)"
+                >
+                  {{ heading.text }}
+                </button>
+              </nav>
+            </aside>
+
+            <article class="doc-paper" :class="{ 'is-editing': editing }">
+              <div v-if="editing" class="editor-wrap">
+                <textarea
+                  v-model="draft"
+                  class="md-editor"
+                  spellcheck="false"
+                  placeholder="使用 Markdown 编写调试文档…"
+                ></textarea>
+                <div class="editor-status">
+                  <span>支持 Markdown 语法 · 自动保存至对应目录</span>
+                  <span>{{ draft.length }} 字符 · Ctrl + S 保存</span>
+                </div>
               </div>
-            </div>
-            <MarkdownView v-else :content="currentDoc.content" />
-          </article>
+              <MarkdownView
+                v-else
+                :content="currentDoc.content"
+                @headings="handleHeadings"
+              />
+            </article>
+          </div>
         </div>
       </template>
 
@@ -1006,22 +1172,48 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .app-shell {
+  position: relative;
   display: flex;
   height: 100%;
   width: 100%;
   overflow: hidden;
-  background: #f2f5fa;
+  background: #eef3fb;
+}
+
+.app-shell::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--app-bg-image);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.app-shell::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 22% 14%, rgba(255, 255, 255, 0.58), transparent 58%),
+    linear-gradient(180deg, rgba(245, 248, 253, 0.5), rgba(239, 244, 251, 0.68));
+  pointer-events: none;
 }
 
 /* 侧边栏 */
 .sidebar {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   width: 312px;
   flex-shrink: 0;
   padding: 20px 14px 14px;
   border-right: 1px solid #e4eaf2;
-  background: rgba(252, 253, 255, 0.96);
+  background: rgba(252, 253, 255, 0.8);
+  backdrop-filter: blur(16px) saturate(1.15);
   box-shadow: 2px 0 18px rgba(31, 51, 92, 0.04);
 }
 
@@ -1213,8 +1405,55 @@ onBeforeUnmount(() => {
   font-size: 10.5px;
 }
 
+.bg-switcher {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.bg-switcher-label {
+  color: #9aa7b9;
+  font-size: 11px;
+}
+
+.bg-options {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bg-option {
+  width: 36px;
+  height: 24px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 7px;
+  background-color: #eaf0f9;
+  background-size: cover;
+  background-position: center;
+  box-shadow: inset 0 0 0 1px rgba(31, 51, 92, 0.08);
+  cursor: pointer;
+  transition:
+    border-color 0.16s ease,
+    box-shadow 0.16s ease,
+    transform 0.16s ease;
+}
+
+.bg-option:hover {
+  transform: translateY(-1px);
+  border-color: #b9ccfa;
+}
+
+.bg-option.active {
+  border-color: #4169f5;
+  box-shadow: 0 0 0 2px rgba(65, 105, 245, 0.18);
+}
+
 /* 工作区 */
 .workspace {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -1245,12 +1484,13 @@ onBeforeUnmount(() => {
 
 .doc-title-row h2 {
   margin: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
   color: #1e293b;
   font-size: 17px;
   font-weight: 650;
+  line-height: 1.45;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .editing-badge {
@@ -1267,9 +1507,10 @@ onBeforeUnmount(() => {
   margin: 5px 0 0;
   color: #93a0b3;
   font-size: 12px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  line-height: 1.5;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .path-dot {
@@ -1308,9 +1549,86 @@ onBeforeUnmount(() => {
   overflow: hidden;
 }
 
-.doc-paper {
-  max-width: 940px;
+.doc-layout {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 22px;
+  max-width: 1180px;
   margin: 0 auto;
+}
+
+.doc-layout.is-editing {
+  height: 100%;
+}
+
+.doc-layout.is-editing .doc-paper {
+  flex: 1;
+}
+
+.doc-toc {
+  position: sticky;
+  top: 0;
+  width: 206px;
+  flex-shrink: 0;
+  max-height: calc(100vh - 150px);
+  overflow-y: auto;
+  padding: 14px 8px 12px;
+  border: 1px solid #e8eef6;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 6px 20px rgba(31, 51, 92, 0.04);
+}
+
+.doc-toc-title {
+  padding: 0 10px 10px;
+  color: #95a1b3;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+}
+
+.doc-toc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.doc-toc-item {
+  width: 100%;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: #66758c;
+  font-family: inherit;
+  font-size: 12.5px;
+  line-height: 1.45;
+  text-align: left;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.doc-toc-item:hover {
+  background: #f2f6ff;
+  color: #2f5fe0;
+}
+
+.doc-toc-item.active {
+  background: #eaf1ff;
+  color: #2f5fe0;
+  font-weight: 600;
+}
+
+.doc-paper {
+  flex: 1;
+  min-width: 0;
+  max-width: 940px;
+  margin: 0;
   padding: 34px 44px 42px;
   border: 1px solid #e8eef6;
   border-radius: 18px;
@@ -1800,6 +2118,12 @@ onBeforeUnmount(() => {
 @keyframes spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 1180px) {
+  .doc-toc {
+    display: none;
   }
 }
 

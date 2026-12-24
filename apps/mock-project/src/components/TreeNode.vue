@@ -142,9 +142,11 @@ function handleDocClick() {
 
 .tree-row {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 5px;
   min-height: 34px;
+  padding-top: 7px;
+  padding-bottom: 7px;
   padding-right: 8px;
   border-radius: 9px;
   color: #4b5a70;
@@ -154,6 +156,17 @@ function handleDocClick() {
   transition:
     background-color 0.15s ease,
     color 0.15s ease;
+}
+
+.chevron-btn,
+.chevron-spacer,
+.row-icon {
+  margin-top: 1px;
+}
+
+.row-actions {
+  align-self: flex-start;
+  margin-top: -3px;
 }
 
 .tree-row:hover {
@@ -222,9 +235,10 @@ function handleDocClick() {
 .row-label {
   flex: 1;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  line-height: 1.45;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .row-actions {

@@ -1,7 +1,7 @@
 <script setup>
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import hljs from 'highlight.js/lib/common'
-import { renderMarkdown } from '../lib/markdown.js'
+import { renderMarkdownDocument } from '../lib/markdown.js'
 
 const props = defineProps({
   content: {
@@ -10,8 +10,19 @@ const props = defineProps({
   }
 })
 
+const emit = defineEmits(['headings'])
+
 const container = ref(null)
-const html = computed(() => renderMarkdown(props.content))
+const parsed = computed(() => renderMarkdownDocument(props.content))
+const html = computed(() => parsed.value.html)
+
+watch(
+  parsed,
+  () => {
+    emit('headings', parsed.value.headings)
+  },
+  { immediate: true }
+)
 
 function highlightCodeBlocks() {
   if (!container.value) {

@@ -73,6 +73,8 @@ npm run preview:commit-hub
   - 管理口令配置在 `apps/mock-project/server/admin-config.js`，也可通过环境变量 `MOCK_DOCS_ADMIN_TOKEN` 覆盖
   - 所有写操作接口均由后端校验管理口令，未解锁时返回 401
   - 文件系统接口位于 `apps/mock-project/server/docs-api.js`
+  - 背景支持替换：内置 3 套浅色科技风背景，可在左下角「背景」处切换；替换 `apps/mock-project/public/backgrounds/` 下的 `bg-aurora.jpg`、`bg-circuit.jpg`、`bg-glass.jpg` 即可自定义
+  - 文档阅读页左侧自动生成 Markdown 标题目录（TOC），支持点击跳转与滚动高亮
 
 - `apps/commit-hub`：Commit Hub GitLab 提交汇总中心
   - 开发/预览端口：`8898`
