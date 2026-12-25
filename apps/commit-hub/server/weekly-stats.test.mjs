@@ -218,3 +218,38 @@ test('每周统计维度：提交数、每日分布、代码量增减与项目�
   assert.equal(stats.summary.projects.length, 2)
   assert.equal(stats.summary.totalCommits, 3)
 })
+
+test('过滤 Merge branch 分支合并提交，普通提交保留', () => {
+  const stats = buildWeeklyStats(
+    [
+      makeCommit({
+        hash: 'm1',
+        title: "Merge branch 'feature/quarter' into 'master'",
+        message: "Merge branch 'feature/quarter' into 'master'\n\nSee merge request",
+        committedAt: '2026-12-21T09:00:00+08:00',
+        stats: { additions: 500, deletions: 100 }
+      }),
+      makeCommit({
+        hash: 'm2',
+        title: 'Merge remote-tracking branch origin/master',
+        message: 'Merge remote-tracking branch origin/master',
+        committedAt: '2026-12-22T09:00:00+08:00',
+        stats: { additions: 300, deletions: 50 }
+      }),
+      makeCommit({
+        hash: 'n1',
+        title: 'feat: 合并分支后的业务功能',
+        message: 'feat: 合并分支后的业务功能',
+        committedAt: '2026-12-23T09:00:00+08:00',
+        stats: { additions: 20, deletions: 3 }
+      })
+    ],
+    USER
+  )
+  assert.equal(stats.summary.totalCommits, 1)
+  assert.equal(stats.summary.additions, 20)
+  assert.equal(stats.summary.deletions, 3)
+  const week = stats.weeks[0]
+  assert.equal(week.commitCount, 1)
+  assert.equal(week.projects[0].commits[0].title, 'feat: 合并分支后的业务功能')
+})

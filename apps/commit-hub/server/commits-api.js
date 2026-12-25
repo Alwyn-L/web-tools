@@ -3,6 +3,7 @@ import fs from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { buildWeeklyStats } from './weekly-stats.js'
+import { buildQuarterStats } from './quarter-stats.js'
 
 const APP_ROOT = path.resolve(fileURLToPath(new URL('..', import.meta.url)))
 const CONFIG_FILE = process.env.COMMIT_HUB_CONFIG
@@ -354,7 +355,7 @@ async function gitlabGet(config, suffix) {
   return response.json()
 }
 
-async function syncSingleProject(config, project, existingMeta) {
+async function syncSingleProject(config, project, existingMeta, { full = false } = {}) {
   let projectInfo = null
   const warnings = []
   try {
@@ -369,11 +370,12 @@ async function syncSingleProject(config, project, existingMeta) {
   const projectName = project.name || projectInfo?.name || existingMeta.name || project.id
   const projectWebUrl =
     projectInfo?.web_url || existingMeta.webUrl || ''
-  const since = existingMeta.lastSyncedAt
-    ? new Date(
-        new Date(existingMeta.lastSyncedAt).getTime() - 10 * 60 * 1000
-      ).toISOString()
-    : ''
+  const since =
+    !full && existingMeta.lastSyncedAt
+      ? new Date(
+          new Date(existingMeta.lastSyncedAt).getTime() - 10 * 60 * 1000
+        ).toISOString()
+      : ''
 
   const collected = []
   let fetched = 0
@@ -484,7 +486,7 @@ async function resolveCurrentUser(config) {
 
 const syncState = { syncing: false }
 
-async function syncProjects({ projectId = '' } = {}) {
+async function syncProjects({ projectId = '', full = false } = {}) {
   if (syncState.syncing) {
     throw new HttpError(409, '正在同步中，请稍后再试')
   }
@@ -520,7 +522,9 @@ async function syncProjects({ projectId = '' } = {}) {
     for (const project of targets) {
       const existingMeta = store.projects[project.id] || {}
       try {
-        results.push(await syncSingleProject(config, project, existingMeta))
+        results.push(
+          await syncSingleProject(config, project, existingMeta, { full })
+        )
       } catch (err) {
         results.push({
           id: project.id,
@@ -760,10 +764,42 @@ function createCommitsApiMiddleware() {
         return
       }
 
+      if (pathname === '/api/commits/quarters' && method === 'GET') {
+        const [config, store] = await Promise.all([loadConfig(), getStore()])
+        const scope =
+          url.searchParams.get('scope') === 'all' ? 'all' : 'mine'
+        const yearParam = Number(url.searchParams.get('year'))
+        const year =
+          Number.isFinite(yearParam) && yearParam > 2000
+            ? Math.floor(yearParam)
+            : undefined
+        let currentUser = null
+        if (scope === 'mine') {
+          currentUser = await resolveCurrentUser(config)
+        }
+        const result = buildQuarterStats(store.commits, currentUser, {
+          scope,
+          year
+        })
+        sendJson(res, 200, {
+          ok: true,
+          data: {
+            ...result,
+            generatedAt: new Date().toISOString(),
+            message:
+              scope === 'mine' && !currentUser
+                ? '未能识别当前登录账号，请配置 GitLab Token（自动获取账号）或 config.currentUser'
+                : ''
+          }
+        })
+        return
+      }
+
       if (pathname === '/api/commits/sync' && method === 'POST') {
         const body = await readJsonBody(req)
         const projectId = String(body?.projectId || '').trim()
-        const result = await syncProjects({ projectId })
+        const full = body?.full === true
+        const result = await syncProjects({ projectId, full })
         sendJson(res, 200, { ok: true, data: result })
         return
       }

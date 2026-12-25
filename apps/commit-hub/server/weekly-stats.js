@@ -100,6 +100,16 @@ export function normalizeUserMatcher(user) {
   }
 }
 
+export function isMergeBranchCommit(commit) {
+  const candidates = [
+    commit?.title,
+    String(commit?.message || '').split('\n')[0]
+  ]
+  return candidates.some((line) =>
+    /^Merge\s+(?:remote-tracking\s+)?branch\b/i.test(String(line || '').trim())
+  )
+}
+
 export function commitMatchesUser(commit, user) {
   const matcher = normalizeUserMatcher(user)
   if (!commit || !matcher || matcher.matchBy === 'none') {
@@ -159,6 +169,9 @@ export function buildWeeklyStats(rawCommits, rawUser) {
   let currentWeekCommits = 0
 
   for (const commit of rawCommits || []) {
+    if (isMergeBranchCommit(commit)) {
+      continue
+    }
     if (!commitMatchesUser(commit, matcher)) {
       continue
     }

@@ -28,6 +28,17 @@ export const commitsApi = {
   getStats() {
     return request('/api/commits/stats')
   },
+  getQuarters({ year = '', scope = 'mine' } = {}) {
+    const params = new URLSearchParams()
+    if (year) {
+      params.set('year', String(year))
+    }
+    if (scope) {
+      params.set('scope', scope)
+    }
+    const query = params.toString()
+    return request(`/api/commits/quarters${query ? `?${query}` : ''}`)
+  },
   sync(projectId = '') {
     return request('/api/commits/sync', {
       method: 'POST',

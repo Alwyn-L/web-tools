@@ -55,6 +55,21 @@ function emptyStatsSummary() {
   }
 }
 
+function emptyQuarterSummary() {
+  return {
+    year: new Date().getFullYear(),
+    totalCommits: 0,
+    additions: 0,
+    deletions: 0,
+    totalChanged: 0,
+    totalQuarters: 4,
+    activeQuarters: 0,
+    blankQuarters: 4,
+    projectCount: 0,
+    projects: []
+  }
+}
+
 const data = ref({ projects: [], commits: [], meta: defaultMeta() })
 const loading = ref(true)
 const syncing = ref(false)
@@ -75,6 +90,21 @@ const statsLoading = ref(true)
 const statsLoaded = ref(false)
 const statsError = ref('')
 const expandedWeeks = ref(new Set())
+const quarterData = ref({
+  user: null,
+  scope: 'mine',
+  year: new Date().getFullYear(),
+  years: [],
+  summary: emptyQuarterSummary(),
+  quarters: [],
+  message: ''
+})
+const quarterLoading = ref(true)
+const quarterLoaded = ref(false)
+const quarterError = ref('')
+const quarterYear = ref('')
+const quarterScope = ref('mine')
+const expandedQuarters = ref(new Set())
 const toast = ref(null)
 let toastTimer = null
 let refreshTimer = null
@@ -97,6 +127,19 @@ const statsWeeks = computed(() =>
   [...(statsData.value.weeks || [])].sort((a, b) =>
     String(b.weekStart).localeCompare(String(a.weekStart))
   )
+)
+const quarterUser = computed(() => quarterData.value.user || null)
+const quarterSummary = computed(
+  () => quarterData.value.summary || emptyQuarterSummary()
+)
+const quarterList = computed(() => quarterData.value.quarters || [])
+const quarterYears = computed(() => {
+  const years = quarterData.value.years || []
+  const current = quarterData.value.year
+  return current && !years.includes(current) ? [current, ...years] : years
+})
+const quarterScopeLabel = computed(() =>
+  quarterScope.value === 'all' ? '全部账号' : '当前账号'
 )
 const myCommits = computed(() => {
   const user = currentUser.value
@@ -170,11 +213,24 @@ const topTitle = computed(() => {
   if (activeView.value === 'stats') {
     return '我的提交周统计'
   }
+  if (activeView.value === 'quarters') {
+    return '季度提交总结'
+  }
   return currentProject.value ? currentProject.value.name : '全部项目'
 })
 const topSubtitle = computed(() => {
   if (activeView.value === 'stats') {
     return statsSubtitle.value
+  }
+  if (activeView.value === 'quarters') {
+    const year = quarterData.value.year || new Date().getFullYear()
+    const accountPart =
+      quarterScope.value === 'all'
+        ? '全部账号'
+        : quarterUser.value
+          ? `${quarterUser.value.name || quarterUser.value.username}（${quarterUser.value.emails?.[0] || quarterUser.value.username}）`
+          : '未识别当前账号'
+    return `${year} 年 · ${accountPart} · 按季度汇总所有项目提交，用于季度末开发功能总结`
   }
   const accountPart = currentUser.value
     ? `仅显示当前账号 ${currentUser.value.name || currentUser.value.username} 的提交记录`
@@ -430,6 +486,29 @@ function isWeekExpanded(weekStart) {
   return expandedWeeks.value.has(weekStart)
 }
 
+function toggleQuarter(key) {
+  const next = new Set(expandedQuarters.value)
+  if (next.has(key)) {
+    next.delete(key)
+  } else {
+    next.add(key)
+  }
+  expandedQuarters.value = next
+}
+
+function isQuarterExpanded(key) {
+  return expandedQuarters.value.has(key)
+}
+
+function defaultExpandedQuarters(quarters) {
+  const current = quarters.find(
+    (quarter) => quarter.isCurrentQuarter && quarter.commitCount > 0
+  )
+  const firstActive = quarters.find((quarter) => quarter.commitCount > 0)
+  const target = current || firstActive
+  return new Set(target ? [target.key] : [])
+}
+
 function switchView(view) {
   if (activeView.value === view) {
     return
@@ -437,6 +516,9 @@ function switchView(view) {
   activeView.value = view
   if (view === 'stats') {
     loadStats({ silent: true })
+  }
+  if (view === 'quarters' && (!quarterLoaded.value || quarterError.value)) {
+    loadQuarters()
   }
 }
 
@@ -501,9 +583,101 @@ async function loadStats({ silent = false } = {}) {
   }
 }
 
+async function loadQuarters({ silent = false, resetExpand = false } = {}) {
+  if (!silent) {
+    quarterLoading.value = true
+  }
+  try {
+    const result = await commitsApi.getQuarters({
+      year: quarterYear.value,
+      scope: quarterScope.value
+    })
+    const quarters = result.quarters || []
+    quarterData.value = {
+      ...result,
+      summary: result.summary || emptyQuarterSummary(),
+      quarters
+    }
+    if (result.year) {
+      quarterYear.value = String(result.year)
+    }
+    if (resetExpand || !expandedQuarters.value.size) {
+      expandedQuarters.value = defaultExpandedQuarters(quarters)
+    }
+    quarterError.value = ''
+    return true
+  } catch (err) {
+    quarterError.value = err.message || '加载季度统计失败'
+    if (!silent) {
+      showToast(quarterError.value, 'error')
+    }
+    return false
+  } finally {
+    quarterLoading.value = false
+    quarterLoaded.value = true
+  }
+}
+
+function changeQuarterYear(event) {
+  const value = String(event?.target?.value || '')
+  if (!value || value === quarterYear.value) {
+    return
+  }
+  quarterYear.value = value
+  loadQuarters({ resetExpand: true })
+}
+
+function setQuarterScope(scope) {
+  if (scope === quarterScope.value) {
+    return
+  }
+  quarterScope.value = scope
+  loadQuarters({ resetExpand: true })
+}
+
+async function copyQuarterSummary(quarter) {
+  const lines = [
+    `${quarter.title}（${quarter.rangeLabel}）`,
+    `共 ${quarter.commitCount} 次提交，新增 ${quarter.additions} 行，删除 ${quarter.deletions} 行，活跃 ${quarter.activeDays} 天，涉及 ${quarter.projectCount} 个项目`
+  ]
+  for (const project of quarter.projects) {
+    lines.push('', `【${project.projectName}】${project.commitCount} 条提交`)
+    for (const commit of project.commits) {
+      lines.push(`- ${commit.title} (${commit.shortHash})`)
+    }
+  }
+  const text = lines.join('\n')
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text)
+    } else {
+      throw new Error('clipboard unavailable')
+    }
+    showToast(`已复制 ${quarter.title} 季度总结`)
+  } catch {
+    try {
+      const textarea = document.createElement('textarea')
+      textarea.value = text
+      textarea.style.position = 'fixed'
+      textarea.style.opacity = '0'
+      document.body.appendChild(textarea)
+      textarea.select()
+      document.execCommand('copy')
+      document.body.removeChild(textarea)
+      showToast(`已复制 ${quarter.title} 季度总结`)
+    } catch {
+      showToast('复制失败，请手动复制', 'error')
+    }
+  }
+}
+
 async function refreshData() {
-  const [dataOk, statsOk] = await Promise.all([loadData(), loadStats()])
-  if (dataOk && statsOk) {
+  const results = await Promise.all([
+    loadData(),
+    loadStats(),
+    loadQuarters({ silent: true })
+  ])
+  if (results.every(Boolean)) {
     showToast('数据已刷新')
   }
 }
@@ -517,8 +691,10 @@ async function syncNow() {
     const result = await commitsApi.sync()
     await loadData({ silent: true })
     await loadStats({ silent: true })
+    await loadQuarters({ silent: true })
     loading.value = false
     statsLoading.value = false
+    quarterLoading.value = false
     if (result.failed) {
       const firstError =
         result.projects.find((project) => project.error)?.error || ''
@@ -567,11 +743,15 @@ function clearFilters() {
 onMounted(() => {
   loadData()
   loadStats()
+  loadQuarters()
   refreshTimer = setInterval(() => {
     if (document.visibilityState === 'visible' && !syncing.value) {
       loadData({ silent: true })
       if (activeView.value === 'stats') {
         loadStats({ silent: true })
+      }
+      if (activeView.value === 'quarters') {
+        loadQuarters({ silent: true })
       }
     }
   }, 30000)
@@ -612,6 +792,15 @@ onBeforeUnmount(() => {
         </button>
         <button
           class="view-tab"
+          :class="{ active: activeView === 'quarters' }"
+          type="button"
+          @click="switchView('quarters')"
+        >
+          <Icon name="clock" :size="15" />
+          <span>季度总结</span>
+        </button>
+        <button
+          class="view-tab"
           :class="{ active: activeView === 'commits' }"
           type="button"
           @click="switchView('commits')"
@@ -621,7 +810,7 @@ onBeforeUnmount(() => {
         </button>
       </div>
 
-      <template v-if="activeView === 'stats'">
+      <template v-if="activeView === 'stats' || activeView === 'quarters'">
         <div class="account-card">
           <div class="account-avatar">
             {{ initials(currentUser?.name || currentUser?.username) }}
@@ -1173,6 +1362,384 @@ onBeforeUnmount(() => {
                   </section>
                 </div>
               </template>
+            </template>
+          </template>
+
+          <template v-else-if="activeView === 'quarters'">
+            <div v-if="quarterLoading && !quarterLoaded" class="page-loading">
+              <span class="spinner"></span>
+              <span>正在统计季度提交记录…</span>
+            </div>
+
+            <div v-else-if="quarterError" class="setup-card">
+              <div class="setup-icon error-icon">
+                <Icon name="alert" :size="30" />
+              </div>
+              <h3>季度统计加载失败</h3>
+              <p class="setup-desc">{{ quarterError }}</p>
+              <button
+                class="btn btn-primary"
+                type="button"
+                @click="loadQuarters()"
+              >
+                <Icon name="refresh" :size="15" />
+                <span>重新加载</span>
+              </button>
+            </div>
+
+            <div
+              v-else-if="quarterScope === 'mine' && !quarterUser"
+              class="setup-card"
+            >
+              <div class="setup-icon">
+                <Icon name="users" :size="30" />
+              </div>
+              <h3>绑定当前登录账号后查看季度总结</h3>
+              <p class="setup-desc">
+                {{
+                  quarterData.message ||
+                  '尚未识别当前登录账号，请配置 GitLab Token 或 config.currentUser；也可以切换为查看全部账号的季度提交。'
+                }}
+              </p>
+              <button
+                class="btn btn-primary"
+                type="button"
+                @click="setQuarterScope('all')"
+              >
+                <Icon name="users" :size="15" />
+                <span>查看全部账号</span>
+              </button>
+            </div>
+
+            <template v-else>
+              <div class="quarter-toolbar">
+                <div class="quarter-toolbar-group">
+                  <span class="quarter-toolbar-label">统计年份</span>
+                  <select
+                    class="year-select"
+                    :value="quarterData.year"
+                    @change="changeQuarterYear"
+                  >
+                    <option
+                      v-for="year in quarterYears"
+                      :key="year"
+                      :value="year"
+                    >
+                      {{ year }} 年
+                    </option>
+                  </select>
+                </div>
+                <div class="quarter-toolbar-group">
+                  <span class="quarter-toolbar-label">统计范围</span>
+                  <div class="segmented">
+                    <button
+                      type="button"
+                      class="segment-btn"
+                      :class="{ active: quarterScope === 'mine' }"
+                      @click="setQuarterScope('mine')"
+                    >
+                      仅我的提交
+                    </button>
+                    <button
+                      type="button"
+                      class="segment-btn"
+                      :class="{ active: quarterScope === 'all' }"
+                      @click="setQuarterScope('all')"
+                    >
+                      全部账号
+                    </button>
+                  </div>
+                </div>
+                <div class="quarter-toolbar-tip">
+                  <Icon name="clock" :size="14" />
+                  <span>
+                    按自然季度（Q1 1–3 月 / Q2 4–6 月 / Q3 7–9 月 / Q4 10–12 月）汇总所有项目提交，按季度倒序排列
+                  </span>
+                </div>
+              </div>
+
+              <div class="account-banner">
+                <div class="account-banner-left">
+                  <span class="account-avatar large">
+                    {{
+                      quarterScope === 'all'
+                        ? '全'
+                        : initials(quarterUser?.name || quarterUser?.username)
+                    }}
+                  </span>
+                  <div class="account-banner-text">
+                    <h3>
+                      {{
+                        quarterScope === 'all'
+                          ? '全部账号'
+                          : quarterUser?.name || quarterUser?.username
+                      }}
+                    </h3>
+                    <p>
+                      {{
+                        quarterScope === 'all'
+                          ? '汇总所有作者的提交记录，用于团队季度功能盘点'
+                          : currentUserRuleText
+                      }}
+                    </p>
+                  </div>
+                </div>
+                <div class="account-banner-meta">
+                  <span>
+                    统计年度：{{ quarterData.year }} 年（共
+                    {{ quarterSummary.totalQuarters }} 个季度）
+                  </span>
+                  <span>
+                    活跃季度 {{ quarterSummary.activeQuarters }} 个 · 空白季度
+                    {{ quarterSummary.blankQuarters }} 个
+                  </span>
+                </div>
+              </div>
+
+              <div class="stats-grid">
+                <div class="stat-card">
+                  <div class="stat-icon blue">
+                    <Icon name="commit" :size="18" />
+                  </div>
+                  <div>
+                    <span class="stat-label">年度总提交</span>
+                    <strong class="stat-value">{{
+                      quarterSummary.totalCommits
+                    }}</strong>
+                    <span class="stat-sub"
+                      >{{ quarterScopeLabel }} · 全部项目</span
+                    >
+                  </div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-icon teal">
+                    <Icon name="chart" :size="18" />
+                  </div>
+                  <div>
+                    <span class="stat-label">活跃季度</span>
+                    <strong class="stat-value">{{
+                      quarterSummary.activeQuarters
+                    }}</strong>
+                    <span class="stat-sub"
+                      >共 {{ quarterSummary.totalQuarters }} 个季度 · 空白
+                      {{ quarterSummary.blankQuarters }} 个</span
+                    >
+                  </div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-icon purple">
+                    <Icon name="projects" :size="18" />
+                  </div>
+                  <div>
+                    <span class="stat-label">涉及项目</span>
+                    <strong class="stat-value">{{
+                      quarterSummary.projectCount
+                    }}</strong>
+                    <span class="stat-sub">按季度汇总所有项目</span>
+                  </div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-icon orange">
+                    <Icon name="git" :size="18" />
+                  </div>
+                  <div>
+                    <span class="stat-label">代码量（增 / 删）</span>
+                    <strong class="stat-value change-value">
+                      <span class="add">+{{ quarterSummary.additions }}</span>
+                      <span class="del">-{{ quarterSummary.deletions }}</span>
+                    </strong>
+                    <span class="stat-sub"
+                      >总变更 {{ quarterSummary.totalChanged }} 行</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <div class="weeks-header">
+                <div>
+                  <h3>{{ quarterData.year }} 年季度提交总览</h3>
+                  <p>
+                    每个季度汇总该季度所有项目的提交记录，可展开查看按项目分组的提交内容，支持一键复制季度总结
+                  </p>
+                </div>
+                <span class="weeks-total">共 {{ quarterList.length }} 个季度</span>
+              </div>
+
+              <div class="weeks-list">
+                <section
+                  v-for="quarter in quarterList"
+                  :key="quarter.key"
+                  class="week-card quarter-card"
+                  :class="{
+                    'is-blank': quarter.isBlank,
+                    'is-current': quarter.isCurrentQuarter
+                  }"
+                >
+                  <div class="week-head">
+                    <div class="week-title-wrap">
+                      <div class="week-range-row">
+                        <h3>
+                          {{ quarter.title }}（{{ quarter.rangeLabel }}）
+                        </h3>
+                        <span
+                          v-if="quarter.isCurrentQuarter"
+                          class="week-badge current"
+                          >本季度</span
+                        >
+                        <span v-if="quarter.isBlank" class="week-badge blank"
+                          >空白季度</span
+                        >
+                        <span
+                          v-if="quarter.isFuture"
+                          class="week-badge blank"
+                          >未开始</span
+                        >
+                      </div>
+                      <div class="week-mini-stats">
+                        <span
+                          ><strong>{{ quarter.commitCount }}</strong>
+                          次提交</span
+                        >
+                        <span class="add">+{{ quarter.additions }} 新增</span>
+                        <span class="del">-{{ quarter.deletions }} 删除</span>
+                        <span>共变更 {{ quarter.totalChanged }} 行</span>
+                        <span v-if="quarter.commitCount"
+                          >活跃 {{ quarter.activeDays }} 天</span
+                        >
+                        <span v-if="quarter.commitCount"
+                          >{{ quarter.projectCount }} 个项目</span
+                        >
+                      </div>
+                    </div>
+                    <div v-if="quarter.commitCount" class="quarter-actions">
+                      <button
+                        class="btn btn-ghost btn-sm"
+                        type="button"
+                        title="复制本季度按项目分组的提交总结文本"
+                        @click="copyQuarterSummary(quarter)"
+                      >
+                        <Icon name="check" :size="14" />
+                        <span>复制总结</span>
+                      </button>
+                      <button
+                        class="btn btn-ghost btn-sm"
+                        type="button"
+                        @click="toggleQuarter(quarter.key)"
+                      >
+                        <Icon
+                          name="chevron"
+                          :size="14"
+                          :class="{
+                            'expanded-icon': isQuarterExpanded(quarter.key)
+                          }"
+                        />
+                        <span>{{
+                          isQuarterExpanded(quarter.key) ? '收起内容' : '查看内容'
+                        }}</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div
+                    v-if="
+                      quarter.commitCount && isQuarterExpanded(quarter.key)
+                    "
+                    class="week-body"
+                  >
+                    <div class="week-section">
+                      <div class="section-title">项目分布</div>
+                      <div class="project-breakdown">
+                        <div
+                          v-for="project in quarter.projects"
+                          :key="project.projectId"
+                          class="project-row"
+                        >
+                          <span
+                            class="project-dot"
+                            :style="{
+                              background: colorFor(project.projectId)
+                            }"
+                          ></span>
+                          <span class="project-row-name">{{
+                            project.projectName
+                          }}</span>
+                          <span class="project-row-count"
+                            >{{ project.commitCount }} 次提交</span
+                          >
+                          <span class="project-row-change">
+                            <span class="add">+{{ project.additions }}</span>
+                            <span class="del">-{{ project.deletions }}</span>
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="week-section">
+                      <div class="section-title">月度提交分布</div>
+                      <div class="quarter-month-grid">
+                        <div
+                          v-for="month in quarter.months"
+                          :key="month.month"
+                          class="quarter-month-cell"
+                          :class="{ active: month.commitCount > 0 }"
+                        >
+                          <div class="quarter-month-head">
+                            <strong>{{ month.label }}</strong>
+                            <span>{{ month.month }}</span>
+                          </div>
+                          <div class="quarter-month-count">
+                            {{ month.commitCount }} 次提交
+                          </div>
+                          <div class="quarter-month-change">
+                            <span class="add">+{{ month.additions }}</span>
+                            <span class="del">-{{ month.deletions }}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="week-section">
+                      <div class="section-title">本季度提交内容（按项目）</div>
+                      <div class="week-text-groups">
+                        <div
+                          v-for="project in quarter.projects"
+                          :key="project.projectId"
+                          class="week-text-group"
+                        >
+                          <div class="week-text-project">
+                            <span
+                              class="project-dot"
+                              :style="{
+                                background: colorFor(project.projectId)
+                              }"
+                            ></span>
+                            <strong>{{ project.projectName }}</strong>
+                            <span class="week-text-count"
+                              >{{ project.commitCount }} 条</span
+                            >
+                            <span class="quarter-project-change">
+                              <span class="add">+{{ project.additions }}</span>
+                              <span class="del">-{{ project.deletions }}</span>
+                            </span>
+                          </div>
+                          <ol class="week-text-list">
+                            <li
+                              v-for="commit in project.commits"
+                              :key="commit.hash"
+                            >
+                              {{ commit.title }}
+                            </li>
+                          </ol>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div v-else-if="quarter.isBlank" class="week-empty-note">
+                    本季度无{{ quarterScope === 'all' ? '' : '本账号' }}提交记录
+                  </div>
+                </section>
+              </div>
             </template>
           </template>
 
@@ -2237,6 +2804,171 @@ onBeforeUnmount(() => {
   padding: 6px 0 4px;
 }
 
+/* 季度总结 */
+.quarter-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  border: 1px solid #e3ebf6;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.86);
+}
+
+.quarter-toolbar-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.quarter-toolbar-label {
+  color: #7b8a9f;
+  font-size: 12px;
+  font-weight: 550;
+}
+
+.year-select {
+  height: 30px;
+  padding: 0 26px 0 10px;
+  border: 1px solid #dbe4f0;
+  border-radius: 8px;
+  background: #f8fbff;
+  color: #2f3b4f;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+}
+
+.year-select:focus {
+  border-color: #a9c1fb;
+  box-shadow: 0 0 0 3px rgba(65, 105, 245, 0.12);
+}
+
+.segmented {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid #e2e9f3;
+  border-radius: 9px;
+  background: #f3f6fb;
+}
+
+.segment-btn {
+  height: 26px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: #6b7b91;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 550;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.segment-btn:hover {
+  color: #334155;
+}
+
+.segment-btn.active {
+  background: #ffffff;
+  color: #2f5fe0;
+  box-shadow: 0 1px 4px rgba(31, 51, 92, 0.1);
+}
+
+.quarter-toolbar-tip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  color: #8b99ad;
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.quarter-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.quarter-month-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.quarter-month-cell {
+  padding: 11px 13px;
+  border: 1px solid #e7edf6;
+  border-radius: 11px;
+  background: #fafcfe;
+}
+
+.quarter-month-cell.active {
+  border-color: #d3e0ff;
+  background: linear-gradient(150deg, #ffffff, #f3f7ff);
+}
+
+.quarter-month-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.quarter-month-head strong {
+  color: #2b3a50;
+  font-size: 13px;
+}
+
+.quarter-month-head span {
+  color: #a0adbf;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 10.5px;
+}
+
+.quarter-month-count {
+  color: #3f4f66;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.quarter-month-change {
+  display: inline-flex;
+  gap: 6px;
+  margin-top: 3px;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 11px;
+}
+
+.quarter-month-change .add,
+.quarter-project-change .add {
+  color: #16a36a;
+}
+
+.quarter-month-change .del,
+.quarter-project-change .del {
+  color: #e05252;
+}
+
+.quarter-project-change {
+  display: inline-flex;
+  gap: 6px;
+  margin-left: auto;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 11px;
+  font-weight: 550;
+}
+
 /* 视图切换与账号信息 */
 .view-switch {
   display: flex;
@@ -3157,11 +3889,20 @@ onBeforeUnmount(() => {
   .detail-grid {
     grid-template-columns: 1fr;
   }
+
+  .quarter-toolbar-tip {
+    margin-left: 0;
+    width: 100%;
+  }
 }
 
 @media (max-width: 860px) {
   .sidebar {
     width: 240px;
+  }
+
+  .quarter-month-grid {
+    grid-template-columns: 1fr;
   }
 
   .content-scroll {

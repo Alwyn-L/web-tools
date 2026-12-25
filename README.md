@@ -82,13 +82,15 @@ npm run preview:commit-hub
   - 定时轮询自动同步 + 页面「立即同步 GitLab」手动同步
   - 配置方式：复制模板并编辑 `apps/commit-hub/config/gitlab.json`
     - 模板：`apps/commit-hub/config/gitlab.example.json`
-    - 字段：`gitlabUrl`、`token`、`pollIntervalSeconds`、`maxPagesPerProject`、`projects`（`id` 支持项目 ID 或 `group/project` 路径，`name` 为展示名称）
-    - 可选 `currentUser`：显式绑定当前账号（`{ "name": "张三", "emails": ["zhangsan@example.com"] }`）；未配置时自动使用 GitLab Token 调用 `/api/v4/user` 识别当前登录账号
+    - 字段：`gitlabUrl`、`token`、`pollIntervalSeconds`、`maxPagesPerProject`（单项目拉取页数上限，`20` 可覆盖约 2000 条历史提交）、`projects`（`id` 支持项目 ID 或 `group/project` 路径，`name` 为展示名称）
+    - 可选 `currentUser`：显式绑定当前账号（`{ "name": "张三", "emails": ["zhangsan@example.com", "zhangsan-personal@example.com"] }`），可通过 `emails` 配置多个提交邮箱（含历史个人邮箱）以避免漏统计；未配置时自动使用 GitLab Token 调用 `/api/v4/user` 识别当前登录账号
     - 也支持环境变量覆盖：`GITLAB_URL`、`GITLAB_TOKEN`、`GITLAB_PROJECTS`（格式 `id|名称,id|名称`）、`GITLAB_POLL_INTERVAL`、`COMMIT_HUB_USER_EMAIL`、`COMMIT_HUB_USER_NAME`
   - 本地数据保存在 `apps/commit-hub/data/store.json`
   - 「周统计」视图仅统计当前登录账号的提交记录：按自然周（周一 00:00:00 至周日 23:59:59）倒序排列（最近的在前面），展示每周提交数、每日分布、代码增删、项目分布与提交明细，并自动补齐空白周
-  - 通用接口：`GET /api/commits/stats` 获取当前账号周统计；`POST /api/commits/ingest` 可主动推送提交记录（设置 `COMMITS_INGEST_TOKEN` 后需携带 `X-Ingest-Token`）；`GET /api/commits/data` 查询汇总数据；`POST /api/commits/sync` 手动触发同步
-  - 单元测试：`npm run test -w @web-tools/commit-hub`（覆盖跨月周、跨年周、账号过滤、空白周、每日分布与代码量统计）
-  - 后端实现位于 `apps/commit-hub/server/commits-api.js`，周统计算法位于 `apps/commit-hub/server/weekly-stats.js`
+  - 「季度总结」视图按自然季度（Q1 1–3 月、Q2 4–6 月、Q3 7–9 月、Q4 10–12 月）汇总所有项目提交，按季度倒序展示；支持年份切换、仅我的提交 / 全部账号切换，可展开查看项目分布、月度分布与按项目分组的提交内容，并支持一键复制季度总结文本
+  - 周统计与季度统计均自动排除 `Merge branch` / `Merge remote-tracking branch` 分支合并提交，仅保留实际开发提交
+  - 通用接口：`GET /api/commits/stats` 获取当前账号周统计；`GET /api/commits/quarters?year=2026&scope=mine|all` 获取季度统计；`POST /api/commits/ingest` 可主动推送提交记录（设置 `COMMITS_INGEST_TOKEN` 后需携带 `X-Ingest-Token`）；`GET /api/commits/data` 查询汇总数据；`POST /api/commits/sync` 手动触发同步（请求体支持 `{ "full": true }` 忽略上次同步时间做全量回填，也可配合 `projectId` 仅回填单个项目）
+  - 单元测试：`npm run test -w @web-tools/commit-hub`（覆盖跨月周、跨年周、账号过滤、空白周、每日分布、代码量统计与季度边界/项目聚合）
+  - 后端实现位于 `apps/commit-hub/server/commits-api.js`，周统计算法位于 `apps/commit-hub/server/weekly-stats.js`，季度统计算法位于 `apps/commit-hub/server/quarter-stats.js`
 
 后续新增子项目：在 `apps/` 下新建目录并提供独立 `package.json` 即可自动纳入 workspace。

@@ -2,7 +2,12 @@
   "gitlabUrl": "http://gitlab.example.com",
   "token": "glpat-xxxxxxxxxxxxxxxxxxxx",
   "pollIntervalSeconds": 300,
-  "maxPagesPerProject": 5,
+  "maxPagesPerProject": 20,
+  "currentUser": {
+    "name": "张三",
+    "username": "zhangsan",
+    "emails": ["zhangsan@example.com", "zhangsan-personal@example.com"]
+  },
   "projects": [
     {
       "id": "team-a/tms-backend",

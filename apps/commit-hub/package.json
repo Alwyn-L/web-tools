@@ -8,7 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "start": "vite preview",
-    "test": "node --test server/weekly-stats.test.mjs"
+    "test": "node --test server/weekly-stats.test.mjs server/quarter-stats.test.mjs"
   },
   "dependencies": {
     "vue": "^3.5.48"
