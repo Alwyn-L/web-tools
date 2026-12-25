@@ -1,0 +1,956 @@
+{
+  "meta": {
+    "snapshot": "2026-12-25",
+    "verifiedAt": "2026-12-25T18:00:00+08:00",
+    "generatedAt": "2026-12-25T18:00:00+08:00",
+    "title": "中美头部大模型公司全景洞察",
+    "subtitle": "聚焦中国与美国最具代表性的基础大模型公司、最新旗舰模型、2026 主流评测基准与综合能力分层",
+    "version": "2026.12.25",
+    "disclaimer": "本页数据为基于 2026 年 12 月官方发布、Artificial Analysis、Vals AI、DataLearner 等公开资料整理的演示快照（截至 2026-12-25），已更新至 GPT-6.3 Astra、Claude Opus 5.6、DeepSeek-V4.1-Flash-1214、Gemini 4 Neon、Kimi K3.1 Pro 等最新公开型号。未公开的基准成绩留空、不计入对应维度排名；不同评测版本、思考档位与 Agent 框架会造成分数差异，非官方实时榜单，仅供产品功能展示与趋势参考。",
+    "sources": [
+      {
+        "label": "OpenAI GPT-6.3 Astra",
+        "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+      },
+      {
+        "label": "Anthropic Claude Opus 5.6 / Sonnet 5.6",
+        "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+      },
+      {
+        "label": "DeepSeek API 更新日志",
+        "url": "https://api-docs.deepseek.com/updates/"
+      },
+      {
+        "label": "DeepSeek-V4.1-Flash-1214 模型卡",
+        "url": "https://modelscope.cn/api/v1/models/deepseek-ai/DeepSeek-V4.1-Flash-1214/repo/raw?FilePath=README.md&Revision=master"
+      },
+      {
+        "label": "Gemini 4 Neon Model Card",
+        "url": "https://deepmind.google/models/model-cards/gemini-4-neon/"
+      },
+      {
+        "label": "Artificial Analysis：Muse Ember 1.1",
+        "url": "https://artificialanalysis.ai/articles/muse-ember-1-1"
+      },
+      {
+        "label": "Artificial Analysis：Muse Wonder",
+        "url": "https://artificialanalysis.ai/articles/muse-wonder"
+      },
+      {
+        "label": "Qwen4-Max 官方解读",
+        "url": "https://www.alibabacloud.com/blog/qwen4-max-explained-what-alibaba-clouds-new-flagship-model-can-do_603825"
+      },
+      {
+        "label": "Kimi K3.1 Pro 模型卡",
+        "url": "https://modelscope.cn/models/moonshotai/Kimi-K3.1-Pro"
+      },
+      {
+        "label": "GLM-5.4 模型解读",
+        "url": "https://www.datalearner.com/ai-models/pretrained-models/glm-5-4"
+      },
+      {
+        "label": "ERNIE 5.5 Flash Preview",
+        "url": "https://llmlearner.com/models/ernie-5-5-flash-preview"
+      },
+      {
+        "label": "Grok 4.6 评测分析",
+        "url": "https://www.datalearner.com/ai-models/pretrained-models/grok-4-6/analysis"
+      },
+      {
+        "label": "AA Intelligence Index v5.1 榜单",
+        "url": "https://www.datalearner.com/benchmarks/aa-intelligence-index-v5-1"
+      },
+      {
+        "label": "Vals AI",
+        "url": "https://www.vals.ai/"
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "id": "aa-index",
+      "name": "AA Intelligence Index",
+      "fullName": "Artificial Analysis Intelligence Index v5.1",
+      "category": "综合智能",
+      "description": "Artificial Analysis 的跨能力综合指数，覆盖 Agent 知识工作、终端代码、科研计算、推理与事实可靠性等九项评测，取最高思考档与工具配置。以 v5.1 为主；未列入 v5.1 的型号采用最近一次公开版本（v5.0.x）成绩，并在模型备注中标注。",
+      "evalDate": "2026-12-24",
+      "source": "Artificial Analysis / DataLearner 整理",
+      "sourceUrl": "https://www.datalearner.com/benchmarks/aa-intelligence-index-v5-1",
+      "maxScore": 100
+    },
+    {
+      "id": "terminal-bench-41",
+      "name": "Terminal-Bench 4.1",
+      "fullName": "Terminal-Bench 4.1 Agentic Terminal Coding",
+      "category": "代码智能体",
+      "description": "在真实终端环境中完成多步骤软件工程与命令行任务的智能体基准，衡量长程规划、工具调用与代码修复能力。不同厂商使用的 Agent 框架（Claude Code / mini-swe-agent / 自研）会造成口径差异，详见各模型备注。",
+      "evalDate": "2026-12",
+      "source": "Artificial Analysis / 各厂商公开评测",
+      "sourceUrl": "https://artificialanalysis.ai/",
+      "maxScore": 100
+    },
+    {
+      "id": "frontier-code-20",
+      "name": "FrontierCode 2.0",
+      "fullName": "Artificial Analysis FrontierCode-AA 2.0",
+      "category": "前沿代码工程",
+      "description": "由 Artificial Analysis 维护的高难度前沿代码工程基准，覆盖复杂仓库理解、跨文件修改与工程验证，反映模型在接近真实生产代码任务中的解决率。优先采用 FrontierCode-AA 2.0 口径，Main 口径差异见备注。",
+      "evalDate": "2026-12",
+      "source": "Artificial Analysis / 各厂商公开评测",
+      "sourceUrl": "https://artificialanalysis.ai/",
+      "maxScore": 100
+    },
+    {
+      "id": "terminal-bench-science-01",
+      "name": "Terminal-Bench-Science 0.1",
+      "fullName": "Terminal-Bench-Science 0.1 Scientific Computing Agent",
+      "category": "科研智能体",
+      "description": "面向科研计算与实验工作流的终端智能体基准，考察模型在科学计算环境中的代码编写、调试与长程自主研究能力，是 2026 年旗舰模型重点竞争的新兴维度。",
+      "evalDate": "2026-12",
+      "source": "Artificial Analysis / 官方公开评测",
+      "sourceUrl": "https://artificialanalysis.ai/",
+      "maxScore": 100
+    },
+    {
+      "id": "vals-index",
+      "name": "Vals Index",
+      "fullName": "Vals AI Professional Task Index v2.x",
+      "category": "专业任务",
+      "description": "独立评测机构 Vals AI 的跨专业任务指数，覆盖金融、法律、科学、咨询等真实专业工作，衡量模型在知识密集型职业任务中的可靠性与交付质量。",
+      "evalDate": "2026-12",
+      "source": "Vals AI / 公开榜单整理",
+      "sourceUrl": "https://www.vals.ai/",
+      "maxScore": 100
+    }
+  ],
+  "capabilityTiers": [
+    {
+      "id": "S",
+      "name": "旗舰领跑级",
+      "range": "综合评分 ≥ 90",
+      "description": "综合能力全面领先，在复杂推理、代码工程、科研智能体与专业知识工作中表现突出，适合高难度生产场景与关键业务。"
+    },
+    {
+      "id": "A",
+      "name": "主力进阶级",
+      "range": "综合评分 85 – 89.9",
+      "description": "能力均衡且具备鲜明长板，在特定基准、成本效率、国产算力或开源生态上具备优势，适合规模化业务落地。"
+    },
+    {
+      "id": "B",
+      "name": "场景专精级",
+      "range": "综合评分 < 85",
+      "description": "在特定多模态创作、低成本 Agent 或垂直场景具备独特价值，适合专项任务、成本敏感场景与模型二次开发。"
+    }
+  ],
+  "companies": [
+    {
+      "id": "deepseek",
+      "name": "深度求索",
+      "englishName": "DeepSeek",
+      "country": "CN",
+      "countryName": "中国",
+      "headquarters": "杭州 / 北京",
+      "established": "2023",
+      "website": "https://www.deepseek.com",
+      "tagline": "以工程效率、长程 Agent 与开放权重推动通用智能",
+      "intro": "专注基础大模型研究的中国代表性公司，以 MoE 稀疏架构、训练效率与开源策略著称。2026-12-14 更新 DeepSeek-V4.1-Flash-1214，在 1M 上下文与 MIT 开源基础上大幅提升 CUA 与长程 Agent 能力，并采用 NVIDIA 与昇腾 950DT 联合训练。",
+      "highlights": [
+        "V4.1-Flash-1214 长程 Agent 能力跃升",
+        "1M 上下文 + MIT 开源权重",
+        "CUA / 并行工具调用 + 高性价比 API"
+      ],
+      "coreModels": [
+        {
+          "name": "DeepSeek-V4.1-Flash-1214",
+          "type": "最新开源 Flash 旗舰",
+          "openSource": true,
+          "note": "2026-12-14 更新，1M 上下文，OSWorld V2.1 83.3，MIT 开源"
+        },
+        {
+          "name": "DeepSeek-V4",
+          "type": "万亿级开源 MoE 旗舰",
+          "openSource": true,
+          "note": "1.6T 总参 / 49B 激活，面向通用任务与代码工程"
+        },
+        {
+          "name": "DeepSeek-V4-Pro",
+          "type": "高难任务后训练版本",
+          "openSource": true,
+          "note": "面向高难推理与 Agent 场景，支持昇腾平台后训练"
+        }
+      ]
+    },
+    {
+      "id": "alibaba",
+      "name": "阿里巴巴 · 通义千问",
+      "englishName": "Alibaba Qwen",
+      "country": "CN",
+      "countryName": "中国",
+      "headquarters": "杭州",
+      "established": "2023（通义千问团队）",
+      "website": "https://qwen.ai",
+      "tagline": "万亿级 MoE 旗舰与全尺寸开源矩阵",
+      "intro": "阿里巴巴旗下通义大模型体系。2026-11-16 发布 Qwen4-Max，采用 2.4T 总参 / 71B 激活 MoE 与 1M 上下文，单任务成本较前代下降约 60%；12-04 开源 Qwen4-35B-A3B，延续从端侧到万亿级的全尺寸开源路线。",
+      "highlights": [
+        "Qwen4-Max 2.4T MoE + 原生视觉",
+        "Qwen4-35B-A3B 开源、1M 上下文",
+        "知识工作与多语言 / 代码生态突出"
+      ],
+      "coreModels": [
+        {
+          "name": "Qwen4-Max",
+          "type": "2.4T MoE 闭源旗舰",
+          "openSource": false,
+          "note": "2026-11-16 发布，71B 激活，1M 上下文，原生视觉，单任务成本下降约 60%"
+        },
+        {
+          "name": "Qwen4-35B-A3B",
+          "type": "开源 MoE 小尺寸",
+          "openSource": true,
+          "note": "2026-12-04 开源，35B 总参 / 3B 激活，1M 上下文"
+        },
+        {
+          "name": "Qwen3.8-Max",
+          "type": "上一代闭源旗舰",
+          "openSource": false,
+          "note": "Qwen4-Max 前代，已被全面超越"
+        }
+      ]
+    },
+    {
+      "id": "bytedance",
+      "name": "字节跳动 · 豆包大模型",
+      "englishName": "ByteDance Doubao (Seed)",
+      "country": "CN",
+      "countryName": "中国",
+      "headquarters": "北京",
+      "established": "2023（Seed 团队）",
+      "website": "https://www.volcengine.com/product/doubao",
+      "tagline": "多模态创作与规模化 Agent 落地",
+      "intro": "字节跳动 Seed 团队研发的豆包大模型家族，依托火山引擎服务企业与开发者。2026-12-16 发布 Seed 2.2 Turbo，将上下文扩展至 1024K、最大输出 256K 并新增原生音频输入，围绕通用 Agent、办公知识工作与多模态理解持续迭代。",
+      "highlights": [
+        "Seed 2.2 Turbo 1024K + 音频输入",
+        "Seedance / Seed3D / Seed-World 多模态矩阵",
+        "火山引擎规模化与低价推理"
+      ],
+      "coreModels": [
+        {
+          "name": "Seed 2.2 Turbo",
+          "type": "深度思考多模态 Agent",
+          "openSource": false,
+          "note": "2026-12-16 发布，1024K 上下文，支持文本 / 图像 / 视频 / 音频输入"
+        },
+        {
+          "name": "Seedance 2.6",
+          "type": "视频生成模型",
+          "openSource": false,
+          "note": "面向内容创作的视频生成与编辑模型"
+        },
+        {
+          "name": "Seed3D 3.0",
+          "type": "3D 生成模型",
+          "openSource": false,
+          "note": "面向 3D 建模与游戏 / 内容生产"
+        }
+      ]
+    },
+    {
+      "id": "zhipu",
+      "name": "智谱",
+      "englishName": "Zhipu AI (Z.ai)",
+      "country": "CN",
+      "countryName": "中国",
+      "headquarters": "北京",
+      "established": "2019",
+      "website": "https://www.zhipuai.cn",
+      "tagline": "GLM 自研基座、Loop Transformer 与国产算力协同",
+      "intro": "清华大学技术成果转化的代表性大模型公司。2026-11-23 发布 GLM-5.4，采用国内首个 Loop Transformer 旗舰架构（约 750B / 40B 激活），支持 1M 上下文并补齐视觉输入；12-23 开放权重，已适配昇腾 950DT 等国产芯片。",
+      "highlights": [
+        "GLM-5.4 首款 Loop Transformer 旗舰",
+        "1M 上下文 + 多模态输入",
+        "开放权重与国产芯片适配"
+      ],
+      "coreModels": [
+        {
+          "name": "GLM-5.4",
+          "type": "开源多模态 / 代码旗舰",
+          "openSource": true,
+          "note": "2026-11-23 发布，约 750B MoE（40B 激活），1M 上下文，权重 12-23 开源"
+        },
+        {
+          "name": "GLM-5.3-Flash",
+          "type": "高效轻量模型",
+          "openSource": true,
+          "note": "2026-12 发布，基于国产芯片集群训练的高效型号"
+        },
+        {
+          "name": "GLM-5.3",
+          "type": "上一代开源旗舰",
+          "openSource": true,
+          "note": "GLM-5.4 前代，文本为主，744B / 40B 激活"
+        }
+      ]
+    },
+    {
+      "id": "moonshot",
+      "name": "月之暗面",
+      "englishName": "Moonshot AI",
+      "country": "CN",
+      "countryName": "中国",
+      "headquarters": "北京",
+      "established": "2023",
+      "website": "https://www.moonshot.cn",
+      "tagline": "Kimi 长上下文、开源大参数 MoE 与 Agent",
+      "intro": "以 Kimi 智能助手进入大众市场，主打超长上下文与资料分析。2026-11-04 开源 Kimi K3.1 Pro（2.8T 总参 / 104B 激活，1M 上下文，原生多模态），Terminal-Bench 4.1 达 68.2；12-22 发布 Kimi K3.2 Flash，1M 上下文与原生图 / 视频，GDP.pdf 49.0 居首。",
+      "highlights": [
+        "Kimi K3.1 Pro 开源 2.8T MoE",
+        "K3.2 Flash GDP.pdf 49.0 榜首",
+        "长程代码 Agent 与深度研究"
+      ],
+      "coreModels": [
+        {
+          "name": "Kimi K3.1 Pro",
+          "type": "开源旗舰 / 多模态 Agent",
+          "openSource": true,
+          "note": "2026-11-04 开源，2.8T 总参 / 104B 激活，1M 上下文，GPQA 94.2"
+        },
+        {
+          "name": "Kimi K3.2 Flash",
+          "type": "高效多模态模型",
+          "openSource": true,
+          "note": "2026-12-22 发布，1M 上下文，原生图 / 视频，权重已宣布、待正式发布"
+        },
+        {
+          "name": "Kimi K3",
+          "type": "万亿级开源 MoE 基座",
+          "openSource": true,
+          "note": "2.8T 参数开源模型，K3.1 Pro 的基座"
+        }
+      ]
+    },
+    {
+      "id": "baidu",
+      "name": "百度 · 文心大模型",
+      "englishName": "Baidu ERNIE",
+      "country": "CN",
+      "countryName": "中国",
+      "headquarters": "北京",
+      "established": "2019（文心模型线启动）",
+      "website": "https://wenxin.baidu.com",
+      "tagline": "搜索知识增强与低成本开源 Agent 模型",
+      "intro": "国内最早布局预训练大模型的公司之一。2026-11-11 发布 ERNIE 5.5 Flash Preview，280B 总参 / 14B 激活 MoE、1M 上下文，主打 Agent 编码、3D 建模与知识工作，并于 11-24 以 Apache 2.0 开源；12-01 开源 ERNIE Unlimited SVG 垂直模型。",
+      "highlights": [
+        "ERNIE 5.5 Flash Preview Apache 2.0 开源",
+        "280B / 14B MoE + 1M 上下文高吞吐",
+        "Agent 编码、知识工作与 3D 建模"
+      ],
+      "coreModels": [
+        {
+          "name": "ERNIE 5.5 Flash Preview",
+          "type": "开源 Agent 模型",
+          "openSource": true,
+          "note": "2026-11-11 发布、11-24 开源（Apache 2.0），280B / 14B，1M 上下文"
+        },
+        {
+          "name": "ERNIE 5.5 Flash Base",
+          "type": "基础模型",
+          "openSource": true,
+          "note": "280B 基座，支持 FP8 / BF16 部署"
+        },
+        {
+          "name": "ERNIE Unlimited SVG",
+          "type": "垂直开源模型",
+          "openSource": true,
+          "note": "2026-12-01 开源，0.5B 激活，图像转 SVG 专用"
+        }
+      ]
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "englishName": "OpenAI",
+      "country": "US",
+      "countryName": "美国",
+      "headquarters": "旧金山",
+      "established": "2015",
+      "website": "https://openai.com",
+      "tagline": "GPT-6 系列与 AI 原生多模态 Agent 生态",
+      "intro": "全球最具影响力的人工智能研究与部署公司。2026-12-11 发布 GPT-6.3 Astra，支持 AI 原生音频与视频理解、最长 24 小时 Persistent 长程模式，1.05M 上下文、$8/$40 每百万 token，综合智能与 Vals 专业指数均居第一梯队。",
+      "highlights": [
+        "GPT-6.3 Astra AI 原生音视频理解",
+        "Persistent 长程模式最长 24 小时",
+        "Vals Index 71.74 第一"
+      ],
+      "coreModels": [
+        {
+          "name": "GPT-6.3 Astra",
+          "type": "多模态 / 通用旗舰",
+          "openSource": false,
+          "note": "2026-12-11 发布，1.05M 上下文，音视频理解，$8/$40"
+        },
+        {
+          "name": "GPT-6.2 Sol",
+          "type": "高性价比主力模型",
+          "openSource": false,
+          "note": "2026-11-17 发布，1.05M 上下文，$2/$10"
+        },
+        {
+          "name": "GPT-6.1 Terra",
+          "type": "入门高效模型",
+          "openSource": false,
+          "note": "GPT-6 系列高性价比型号，$1/$5"
+        }
+      ]
+    },
+    {
+      "id": "anthropic",
+      "name": "Anthropic",
+      "englishName": "Anthropic",
+      "country": "US",
+      "countryName": "美国",
+      "headquarters": "旧金山",
+      "established": "2021",
+      "website": "https://www.anthropic.com",
+      "tagline": "Claude Opus 5.6 领跑综合智能与长程代码 Agent",
+      "intro": "由 OpenAI 前核心成员创立的 AI 安全公司，Claude 系列以代码工程、长文档理解与安全对齐见长。2026-12-21 发布 Claude Opus 5.6 与 Claude Sonnet 5.6：Opus 5.6 以 AA 65 分登顶智能指数、Terminal-Bench 4.1 达 73.0%，1M 上下文、$4/$20。",
+      "highlights": [
+        "AA Intelligence Index 65 第一",
+        "Terminal-Bench 4.1 73.0% 第一",
+        "长程代码工程、视觉与专业知识工作"
+      ],
+      "coreModels": [
+        {
+          "name": "Claude Opus 5.6",
+          "type": "旗舰推理 / 代码 Agent",
+          "openSource": false,
+          "note": "2026-12-21 发布，1M 上下文，AA 65，Terminal-Bench 4.1 73.0%，$4/$20"
+        },
+        {
+          "name": "Claude Sonnet 5.6",
+          "type": "主力均衡旗舰",
+          "openSource": false,
+          "note": "2026-12-21 发布，AA 59，$2/$10，成为免费版默认模型"
+        },
+        {
+          "name": "Claude Fable 5.2",
+          "type": "高难长程模型",
+          "openSource": false,
+          "note": "2026-11-09 发布，AA 62，面向高难度专业任务"
+        }
+      ]
+    },
+    {
+      "id": "google-deepmind",
+      "name": "Google DeepMind",
+      "englishName": "Google DeepMind",
+      "country": "US",
+      "countryName": "美国",
+      "headquarters": "伦敦 / 山景城",
+      "established": "2010（2023 合并）",
+      "website": "https://deepmind.google",
+      "tagline": "Gemini 4 原生多模态与百万上下文",
+      "intro": "Google 旗下顶级 AI 研究机构，Gemini 4 家族在 2026 年快速迭代 Argon / Carbon / Hydrogen / Neon / Helium。Gemini 4 Neon 于 2026-11-18 发布，1M 上下文、原生多模态输入，AA 59 分，$3/$15；12-19 发布 Helium 接替 Hydrogen 主攻高速低价档。",
+      "highlights": [
+        "Gemini 4 Neon 原生多模态 + 1M 上下文",
+        "HLE-Diamond 71.3 / GraphWalks 95.2",
+        "Helium 高速低价档持续迭代"
+      ],
+      "coreModels": [
+        {
+          "name": "Gemini 4 Neon",
+          "type": "原生多模态推理旗舰",
+          "openSource": false,
+          "note": "2026-11-18 发布，1M 上下文，$3/$15，AA 59"
+        },
+        {
+          "name": "Gemini Helium",
+          "type": "高效轻量模型",
+          "openSource": false,
+          "note": "2026-12-19 发布，接替 Hydrogen，$1.5/$7.5"
+        },
+        {
+          "name": "Gemini 4 Carbon",
+          "type": "上一代旗舰",
+          "openSource": false,
+          "note": "2026-10-28 发布，AA v5.1 55.1"
+        }
+      ]
+    },
+    {
+      "id": "meta",
+      "name": "Meta AI",
+      "englishName": "Meta AI (MSL)",
+      "country": "US",
+      "countryName": "美国",
+      "headquarters": "门洛帕克",
+      "established": "2013（FAIR 成立）",
+      "website": "https://ai.meta.com",
+      "tagline": "Muse 系列重构后的效率与开源路线",
+      "intro": "Meta 2026 年将前沿模型体系从 Llama 切换为 Muse 系列（Llama 5 尚未发布）。10-12 发布 Muse Wonder / Wonder Full 旗舰，10-15 开源 816B 的 Muse Spark Open，12-08 发布高效档 Muse Ember 1.1，12-18 开源约 30B 的 Muse Glimmer 1.5。",
+      "highlights": [
+        "Muse 系列替代 Llama 命名（无 Llama 5）",
+        "Muse Wonder Full 旗舰智能与 Agent",
+        "Muse Glimmer 1.5 开源高效"
+      ],
+      "coreModels": [
+        {
+          "name": "Muse Wonder Full",
+          "type": "闭源旗舰",
+          "openSource": false,
+          "note": "2026-10-12 发布，AA v4.3 56，面向高难 Agent 与知识工作"
+        },
+        {
+          "name": "Muse Ember 1.1",
+          "type": "高效 Agent 模型",
+          "openSource": false,
+          "note": "2026-12-08 发布，1M 上下文，AA v5.1 37，每任务成本约 $0.08"
+        },
+        {
+          "name": "Muse Glimmer 1.5",
+          "type": "开源轻量模型",
+          "openSource": true,
+          "note": "2026-12-18 发布，约 30B，Apache 2.0，GDP.pdf 44.4 第二"
+        }
+      ]
+    },
+    {
+      "id": "xai",
+      "name": "xAI",
+      "englishName": "xAI",
+      "country": "US",
+      "countryName": "美国",
+      "headquarters": "帕洛阿尔托",
+      "established": "2023",
+      "website": "https://x.ai",
+      "tagline": "Grok 推理与 X 平台实时信息协同",
+      "intro": "由埃隆·马斯克创立的 AI 公司，Grok 系列深度集成 X 平台实时信息流。当前公开旗舰为 2026-08-12 发布的 Grok 4.6（500K 上下文，GPQA Diamond 94、MMLU 93.97）；Grok 4.7 已面向研究场景，Grok 4.8（2.5T 参数）尚未正式发布。",
+      "highlights": [
+        "Grok 4.6 GPQA Diamond 94 / MMLU 93.97",
+        "X 平台实时信息与推理",
+        "Grok 4.8（2.5T）待发布"
+      ],
+      "coreModels": [
+        {
+          "name": "Grok 4.6",
+          "type": "推理 / 实时信息旗舰",
+          "openSource": false,
+          "note": "2026-08-12 发布，500K 上下文，GPQA 94，AA v5.0.2 31"
+        },
+        {
+          "name": "Grok 4.7",
+          "type": "研究增强模型",
+          "openSource": false,
+          "note": "面向深度研究任务，公开基准覆盖较少"
+        },
+        {
+          "name": "Grok 4.20",
+          "type": "多智能体 / 超长上下文",
+          "openSource": false,
+          "note": "2M 上下文与多智能体协同模式"
+        }
+      ]
+    }
+  ],
+  "models": [
+    {
+      "id": "deepseek-v4-1-flash-1214",
+      "name": "DeepSeek-V4.1-Flash-1214",
+      "companyId": "deepseek",
+      "country": "CN",
+      "modelType": "开源 MoE / 长程 Agent",
+      "contextWindow": "1M",
+      "openSource": true,
+      "releaseDate": "2026-12-14",
+      "scores": {
+        "aa-index": 38.0,
+        "terminal-bench-41": 61.1,
+        "frontier-code-20": 28.4,
+        "terminal-bench-science-01": 46.5
+      },
+      "scoreNotes": {
+        "aa-index": "AA v5.1（max 档）",
+        "terminal-bench-41": "官方 Claude Code 框架 61.1；AA mini-swe-agent 复跑 53.0",
+        "frontier-code-20": "AA FrontierCode-AA 2.0",
+        "terminal-bench-science-01": "官方 / AA 口径"
+      },
+      "capability": {
+        "score": 87.8,
+        "tier": "A",
+        "strengths": [
+          "CUA / 电脑操作（OSWorld V2.1 83.3）",
+          "长程 Agent 与并行工具调用",
+          "MIT 开源 + 高性价比 API"
+        ],
+        "scenarios": [
+          "自动化办公与 CUA",
+          "低成本 Agent 工作流",
+          "私有化与二次开发"
+        ],
+        "summary": "V4.1-Flash-1214 以 Flash 级成本实现长程 Agent 能力跃升，Terminal-Bench 4.1 升至 61.1、OSWorld V2.1 达 83.3；但研究级数学与顶级闭源旗舰仍有明显差距。"
+      }
+    },
+    {
+      "id": "qwen4-max",
+      "name": "Qwen4-Max",
+      "companyId": "alibaba",
+      "country": "CN",
+      "modelType": "2.4T MoE 多模态旗舰",
+      "contextWindow": "1M",
+      "openSource": false,
+      "releaseDate": "2026-11-16",
+      "scores": {
+        "aa-index": 39.0,
+        "terminal-bench-41": 47.5,
+        "frontier-code-20": 26.5,
+        "terminal-bench-science-01": 23.3,
+        "vals-index": 63.2
+      },
+      "scoreNotes": {
+        "aa-index": "AA 最新重评 39.0；发布时 v5.0.1 口径 43",
+        "terminal-bench-41": "AA 口径",
+        "frontier-code-20": "AA FrontierCode-AA 2.0",
+        "terminal-bench-science-01": "AA 口径",
+        "vals-index": "Vals Index（据公开报道）"
+      },
+      "capability": {
+        "score": 89.0,
+        "tier": "A",
+        "strengths": [
+          "专业知识工作 Vals 63.2",
+          "2.4T MoE / 71B 激活 + 原生视觉",
+          "单任务成本较前代下降约 60%"
+        ],
+        "scenarios": [
+          "企业知识工作",
+          "多模态文档 / 视频理解",
+          "高性价比旗舰 API"
+        ],
+        "summary": "Qwen4-Max 以 2.4T MoE 与 1M 上下文主打知识工作与 Agent，Vals 专业指数与 HLE-Diamond 居国产前列，但终端代码 Agent 仍落后海外第一梯队。"
+      }
+    },
+    {
+      "id": "seed-2-2-turbo",
+      "name": "Seed 2.2 Turbo",
+      "companyId": "bytedance",
+      "country": "CN",
+      "modelType": "深度思考多模态 Agent",
+      "contextWindow": "1024K",
+      "openSource": false,
+      "releaseDate": "2026-12-16",
+      "scores": {},
+      "scoreNotes": {},
+      "capability": {
+        "score": 83.5,
+        "tier": "B",
+        "strengths": [
+          "1024K 上下文 + 原生音频输入",
+          "多模态 Agent 与游戏 / 3D 创作",
+          "火山引擎低成本推理"
+        ],
+        "scenarios": [
+          "游戏 / 3D / 视频创作",
+          "长文档与音频理解",
+          "高并发在线应用"
+        ],
+        "summary": "Seed 2.2 Turbo 将上下文提升至 1024K 并新增音频输入，主打多模态 Agent 与内容生产；官方尚未公开标准基准分数，第三方高考评测 690.8 分、Code Arena WebDev 1672 Elo，整体仍落后于最新国产旗舰。"
+      }
+    },
+    {
+      "id": "glm-5-4",
+      "name": "GLM-5.4",
+      "companyId": "zhipu",
+      "country": "CN",
+      "modelType": "开源 MoE / 多模态代码旗舰",
+      "contextWindow": "1M",
+      "openSource": true,
+      "releaseDate": "2026-11-23",
+      "scores": {
+        "aa-index": 37.0,
+        "terminal-bench-41": 46.5,
+        "frontier-code-20": 28.0,
+        "terminal-bench-science-01": 24.8
+      },
+      "scoreNotes": {
+        "aa-index": "AA v5.1（max）；v5.0.2 口径 41.68",
+        "terminal-bench-41": "AA mini-swe-agent 口径",
+        "frontier-code-20": "AA FrontierCode-AA 2.0",
+        "terminal-bench-science-01": "AA mini-swe-agent 口径"
+      },
+      "capability": {
+        "score": 86.5,
+        "tier": "A",
+        "strengths": [
+          "首款 Loop Transformer 开源旗舰",
+          "约 750B MoE + 视觉 / 1M 上下文",
+          "国产芯片（昇腾 950DT）适配"
+        ],
+        "scenarios": [
+          "研发效能与代码 Agent",
+          "私有化 / 国产算力部署",
+          "中文企业应用"
+        ],
+        "summary": "GLM-5.4 以循环层架构在约 750B 规模实现 2–3T 级定位，补齐视觉与 1M 上下文，并强化国产算力适配；独立评测显示其终端代码与科研 Agent 仍处国产第二梯队。"
+      }
+    },
+    {
+      "id": "kimi-k3-1-pro",
+      "name": "Kimi K3.1 Pro",
+      "companyId": "moonshot",
+      "country": "CN",
+      "modelType": "开源 MoE / 多模态 Agent",
+      "contextWindow": "1M",
+      "openSource": true,
+      "releaseDate": "2026-11-04",
+      "scores": {
+        "aa-index": 43.0,
+        "terminal-bench-41": 68.2,
+        "frontier-code-20": 25.0,
+        "terminal-bench-science-01": 38.1,
+        "vals-index": 62.52
+      },
+      "scoreNotes": {
+        "aa-index": "AA v5.1（max）；v5.0.2 口径 47",
+        "terminal-bench-41": "AA 口径；官方模型卡 TB 4.0 为 65.7（Claude Code）",
+        "frontier-code-20": "AA FrontierCode-AA 2.0",
+        "terminal-bench-science-01": "官方模型卡（max）",
+        "vals-index": "Vals Index（据公开报道）"
+      },
+      "capability": {
+        "score": 90.5,
+        "tier": "S",
+        "strengths": [
+          "Terminal-Bench 4.1 68.2（国产第一）",
+          "GPQA 94.2 / BrowseComp 92.1",
+          "2.8T 开源 MoE + 1M 上下文"
+        ],
+        "scenarios": [
+          "长程代码 Agent",
+          "深度研究与资料分析",
+          "开源模型二次开发"
+        ],
+        "summary": "Kimi K3.1 Pro 在终端代码 Agent 上仅次于 Claude Opus 5.6，综合智能指数与 Vals 专业指数居国产前列，是当前最强开源旗舰之一。"
+      }
+    },
+    {
+      "id": "ernie-5-5-flash-preview",
+      "name": "ERNIE 5.5 Flash Preview",
+      "companyId": "baidu",
+      "country": "CN",
+      "modelType": "开源 MoE / Agent",
+      "contextWindow": "1M",
+      "openSource": true,
+      "releaseDate": "2026-11-11",
+      "scores": {
+        "terminal-bench-science-01": 21.0
+      },
+      "scoreNotes": {
+        "terminal-bench-science-01": "官方评测（Thinking High + Tools）"
+      },
+      "capability": {
+        "score": 84.2,
+        "tier": "B",
+        "strengths": [
+          "Agent 编码 DeepSWE 71.2",
+          "280B / 14B 高吞吐 + 1M 上下文",
+          "Apache 2.0 开源"
+        ],
+        "scenarios": [
+          "低成本 Agent 编码",
+          "3D / 游戏 / 内容创作",
+          "企业知识工作"
+        ],
+        "summary": "ERNIE 5.5 Flash Preview 以 280B / 14B MoE 主打低成本 Agent 与知识工作，AutomationBench 61.9 超过 Claude Opus 5.5，但高阶知识与科学推理仍是明显短板。"
+      }
+    },
+    {
+      "id": "claude-opus-5-6",
+      "name": "Claude Opus 5.6",
+      "companyId": "anthropic",
+      "country": "US",
+      "modelType": "旗舰推理 / 代码 Agent",
+      "contextWindow": "1M",
+      "openSource": false,
+      "releaseDate": "2026-12-21",
+      "scores": {
+        "aa-index": 65.0,
+        "terminal-bench-41": 73.0,
+        "frontier-code-20": 51.0,
+        "terminal-bench-science-01": 79.3,
+        "vals-index": 70.03
+      },
+      "scoreNotes": {
+        "aa-index": "AA v5.1（max）；High 档 61.0",
+        "terminal-bench-41": "Anthropic 官方 / AA 口径",
+        "frontier-code-20": "AA FrontierCode-AA 2.0；Main 口径 57.6",
+        "terminal-bench-science-01": "Anthropic 官方 / AA 口径",
+        "vals-index": "Vals Index v2.3"
+      },
+      "capability": {
+        "score": 97.5,
+        "tier": "S",
+        "strengths": [
+          "AA Intelligence Index 65 第一",
+          "Terminal-Bench 4.1 73.0% 第一",
+          "BenchCAD 91.4 / Harvey LAB 2219"
+        ],
+        "scenarios": [
+          "企业级代码工程",
+          "长程自主 Agent",
+          "高难推理与专业工作"
+        ],
+        "summary": "Claude Opus 5.6 在综合智能指数、终端代码 Agent、科研 Agent 与专业知识工作四个维度均处第一梯队，是当前综合能力最强的闭源旗舰。"
+      }
+    },
+    {
+      "id": "gpt-6-3-astra",
+      "name": "GPT-6.3 Astra",
+      "companyId": "openai",
+      "country": "US",
+      "modelType": "多模态 / 通用旗舰",
+      "contextWindow": "1.05M",
+      "openSource": false,
+      "releaseDate": "2026-12-11",
+      "scores": {
+        "aa-index": 61.0,
+        "terminal-bench-41": 67.3,
+        "frontier-code-20": 48.4,
+        "terminal-bench-science-01": 78.9,
+        "vals-index": 71.74
+      },
+      "scoreNotes": {
+        "aa-index": "AA v5.1（max）",
+        "terminal-bench-41": "Anthropic 对比表 / AA 口径",
+        "frontier-code-20": "AA FrontierCode-AA 2.0；Main 口径 44.1",
+        "terminal-bench-science-01": "Anthropic 对比表 / AA 口径",
+        "vals-index": "Vals Index v2.3"
+      },
+      "capability": {
+        "score": 95.5,
+        "tier": "S",
+        "strengths": [
+          "Vals Index 71.74 第一",
+          "AI 原生音视频理解",
+          "Persistent 长程模式（最长 24h）"
+        ],
+        "scenarios": [
+          "多模态知识工作",
+          "复杂软件工程",
+          "企业级长程 Agent"
+        ],
+        "summary": "GPT-6.3 Astra 以音视频原生理解与 Persistent 模式升级通用 Agent，Vals 专业指数居首，综合智能仅次于 Claude Opus 5.6。"
+      }
+    },
+    {
+      "id": "gemini-4-neon",
+      "name": "Gemini 4 Neon",
+      "companyId": "google-deepmind",
+      "country": "US",
+      "modelType": "原生多模态推理",
+      "contextWindow": "1M",
+      "openSource": false,
+      "releaseDate": "2026-11-18",
+      "scores": {
+        "aa-index": 59.0,
+        "terminal-bench-41": 65.2,
+        "frontier-code-20": 43.0,
+        "terminal-bench-science-01": 70.5,
+        "vals-index": 69.76
+      },
+      "scoreNotes": {
+        "aa-index": "AA v5.1（xhigh）；发布时 v5.0.2 口径 61",
+        "terminal-bench-41": "Anthropic 对比表 / AA 口径",
+        "frontier-code-20": "AA FrontierCode-AA 2.0；FrontierCode 2.0 Main 46.2",
+        "terminal-bench-science-01": "Anthropic 对比表 / AA 口径",
+        "vals-index": "Vals Index v2.3"
+      },
+      "capability": {
+        "score": 93.5,
+        "tier": "S",
+        "strengths": [
+          "原生多模态（文本 / 图像 / 视频 / 音频）",
+          "HLE-Diamond 71.3 / GraphWalks 95.2",
+          "1M 上下文 + $3/$15 高性价比"
+        ],
+        "scenarios": [
+          "多模态文档 / 视频分析",
+          "科研与长上下文任务",
+          "高性价比旗舰 API"
+        ],
+        "summary": "Gemini 4 Neon 以 1M 上下文与原生多模态见长，综合智能与 Vals 专业指数均居第一梯队，价格与速度优于同级旗舰。"
+      }
+    },
+    {
+      "id": "muse-ember-1-1",
+      "name": "Muse Ember 1.1",
+      "companyId": "meta",
+      "country": "US",
+      "modelType": "高效 Agent / 多模态",
+      "contextWindow": "1M",
+      "openSource": false,
+      "releaseDate": "2026-12-08",
+      "scores": {
+        "aa-index": 37.0,
+        "terminal-bench-41": 54.0,
+        "frontier-code-20": 29.7
+      },
+      "scoreNotes": {
+        "aa-index": "AA v5.1（max）；v5.0.2 口径 40.8",
+        "terminal-bench-41": "Meta 自报 Terminal-Bench 4.1-AA",
+        "frontier-code-20": "Meta 自报 FrontierCode 2.0.1-AA"
+      },
+      "capability": {
+        "score": 85.3,
+        "tier": "A",
+        "strengths": [
+          "每任务成本约 $0.08 的极致性价比",
+          "AA Coding Agent Index 46",
+          "1M 上下文 + 多模态输入"
+        ],
+        "scenarios": [
+          "高频子 Agent 执行",
+          "成本敏感型代码任务",
+          "批量多模态处理"
+        ],
+        "summary": "Muse Ember 1.1 是 Meta 的 efficiency-tier 模型，以极低单任务成本换取中上 Agent 能力；Meta 更强旗舰为 Muse Wonder Full，但最新基准覆盖有限。"
+      }
+    },
+    {
+      "id": "grok-4-6",
+      "name": "Grok 4.6",
+      "companyId": "xai",
+      "country": "US",
+      "modelType": "推理 / 实时信息旗舰",
+      "contextWindow": "500K",
+      "openSource": false,
+      "releaseDate": "2026-08-12",
+      "scores": {
+        "aa-index": 31.0,
+        "terminal-bench-41": 19.7,
+        "terminal-bench-science-01": 7.1,
+        "vals-index": 59.17
+      },
+      "scoreNotes": {
+        "aa-index": "AA v5.0.2（xhigh）；历史版本 High 为 61",
+        "terminal-bench-41": "AA 口径（High）",
+        "terminal-bench-science-01": "AA 口径（xhigh）",
+        "vals-index": "Vals Index（High）"
+      },
+      "capability": {
+        "score": 85.8,
+        "tier": "A",
+        "strengths": [
+          "GPQA Diamond 94 / MMLU 93.97",
+          "Vals Index 59.17 专业知识",
+          "X 平台实时信息整合"
+        ],
+        "scenarios": [
+          "实时资讯与舆情分析",
+          "科学 / 专业问答",
+          "X 生态应用集成"
+        ],
+        "summary": "Grok 4.6 保持强科学推理与专业知识优势，但终端代码 Agent 与科研 Agent 表现明显落后于中美第一梯队；Grok 4.8 尚未正式发布。"
+      }
+    }
+  ]
+}

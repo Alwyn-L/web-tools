@@ -11,11 +11,13 @@
     "dev:mock-project": "npm run dev -w @web-tools/mock-project",
     "dev:commit-hub": "npm run dev -w @web-tools/commit-hub",
     "dev:json-parser": "npm run dev -w @web-tools/json-parser",
+    "dev:llm-radar": "npm run dev -w @web-tools/llm-radar",
     "build": "npm run build --workspaces --if-present",
     "preview": "npm run preview -w @web-tools/weknora-embed",
     "preview:mock-project": "npm run preview -w @web-tools/mock-project",
     "preview:commit-hub": "npm run preview -w @web-tools/commit-hub",
     "preview:json-parser": "npm run preview -w @web-tools/json-parser",
+    "preview:llm-radar": "npm run preview -w @web-tools/llm-radar",
     "start": "npm run preview -w @web-tools/weknora-embed"
   }
 }
