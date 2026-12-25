@@ -1,0 +1,90 @@
+:root {
+  color-scheme: dark;
+  --bg-base: #080d18;
+  --bg-panel: rgba(15, 23, 42, 0.86);
+  --bg-panel-solid: #0f172a;
+  --bg-inset: #0a1120;
+  --border-soft: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(122, 162, 247, 0.32);
+  --text-main: #e6edf7;
+  --text-sub: #a3b1c6;
+  --text-muted: #74839a;
+  --accent: #7aa2f7;
+  --accent-strong: #5b8bf5;
+  --teal: #5eead4;
+  --violet: #b4a7f5;
+  --green: #8bd49c;
+  --amber: #e6c07b;
+  --red: #f7768e;
+  --radius-lg: 16px;
+  --radius-md: 11px;
+  --radius-sm: 8px;
+  --font-sans: "Inter", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-base);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+select,
+textarea,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  border: none;
+  background: none;
+}
+
+::selection {
+  background: rgba(122, 162, 247, 0.32);
+  color: #ffffff;
+}
+
+/* 深色滚动条 */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(122, 162, 247, 0.35) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: rgba(122, 162, 247, 0.28);
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(122, 162, 247, 0.48);
+  background-clip: padding-box;
+}

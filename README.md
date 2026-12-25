@@ -10,7 +10,8 @@ web-tools/
 └── apps/
     ├── weknora-embed/    # WeKnora 网页嵌入（端口 8896）
     ├── mock-project/     # 调试文档中心（端口 8897）
-    └── commit-hub/       # GitLab 提交汇总中心（端口 8898）
+    ├── commit-hub/       # GitLab 提交汇总中心（端口 8898）
+    └── json-parser/      # JSON 解析工具（端口 8899）
 ```
 
 ## 启动命令
@@ -36,6 +37,9 @@ npm run dev:mock-project
 # 启动提交汇总中心（apps/commit-hub）
 npm run dev:commit-hub
 
+# 启动 JSON 解析工具（apps/json-parser）
+npm run dev:json-parser
+
 # 构建所有子项目
 npm run build
 
@@ -49,6 +53,12 @@ npm run preview:mock-project
 
 # 预览 commit-hub 生产构建
 npm run preview:commit-hub
+
+# 预览 json-parser 生产构建
+npm run preview:json-parser
+
+# 运行 JSON 解析工具单元测试
+npm run test -w @web-tools/json-parser
 ```
 
 启动后访问：
@@ -56,6 +66,7 @@ npm run preview:commit-hub
 - WeKnora 嵌入页：`http://10.20.31.63:8896/`
 - Mock Docs 调试文档：`http://10.20.31.63:8897/`
 - Commit Hub 提交汇总：`http://10.20.31.63:8898/`
+- JSON 解析工具：`http://10.20.31.63:8899/`
 
 ## 子项目说明
 
@@ -92,5 +103,15 @@ npm run preview:commit-hub
   - 通用接口：`GET /api/commits/stats` 获取当前账号周统计；`GET /api/commits/quarters?year=2026&scope=mine|all` 获取季度统计；`POST /api/commits/ingest` 可主动推送提交记录（设置 `COMMITS_INGEST_TOKEN` 后需携带 `X-Ingest-Token`）；`GET /api/commits/data` 查询汇总数据；`POST /api/commits/sync` 手动触发同步（请求体支持 `{ "full": true }` 忽略上次同步时间做全量回填，也可配合 `projectId` 仅回填单个项目）
   - 单元测试：`npm run test -w @web-tools/commit-hub`（覆盖跨月周、跨年周、账号过滤、空白周、每日分布、代码量统计与季度边界/项目聚合）
   - 后端实现位于 `apps/commit-hub/server/commits-api.js`，周统计算法位于 `apps/commit-hub/server/weekly-stats.js`，季度统计算法位于 `apps/commit-hub/server/quarter-stats.js`
+
+- `apps/json-parser`：JSON 解析工具
+  - 开发/预览端口：`8899`
+  - 输入区支持粘贴任意 JSON 字符串，自动格式化并以层级缩进 + 语法高亮展示
+  - 内置合法性校验：非法 JSON 精准提示错误所在行、列、字符下标，并展示错误上下文与指示箭头
+  - 支持序列化（压缩为单行字符串）、转义（转为带引号字符串字面量）、反转义（自动识别并还原合法 JSON 后格式化）
+  - 支持 2 / 4 空格缩进、自动解析开关、示例数据、清空、一键复制结果、`Ctrl/Cmd + Enter` 快捷格式化
+  - 智能解析：自动识别外层引号包裹或内部反斜杠转义的 JSON 字符串并还原展示
+  - 核心解析与校验函数位于 `apps/json-parser/src/utils/json.js`，界面位于 `apps/json-parser/src/App.vue`
+  - 单元测试：`npm run test -w @web-tools/json-parser`（覆盖格式化、压缩序列化、错误定位、转义/反转义、语法高亮与智能解析）
 
 后续新增子项目：在 `apps/` 下新建目录并提供独立 `package.json` 即可自动纳入 workspace。
