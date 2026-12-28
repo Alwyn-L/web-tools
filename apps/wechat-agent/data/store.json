@@ -1,0 +1,1048 @@
+{
+  "version": 1,
+  "meta": {
+    "createdAt": "2026-12-25T10:13:34.073Z",
+    "updatedAt": "2026-12-25T23:30:12.537Z"
+  },
+  "settings": {
+    "scheduleTime": "07:30",
+    "timezone": "Asia/Shanghai",
+    "autoPushDraft": true,
+    "notifyFeishu": true,
+    "topicWeights": {
+      "hot": 40,
+      "practical": 40,
+      "emotion": 20
+    },
+    "sources": [
+      {
+        "id": "36kr",
+        "name": "36氪",
+        "type": "rss",
+        "url": "https://36kr.com/feed",
+        "enabled": true
+      },
+      {
+        "id": "qbitai",
+        "name": "量子位",
+        "type": "rss",
+        "url": "https://www.qbitai.com/feed",
+        "enabled": true
+      },
+      {
+        "id": "jiqizhixin",
+        "name": "机器之心",
+        "type": "rss",
+        "url": "https://www.jiqizhixin.com/rss",
+        "enabled": true
+      },
+      {
+        "id": "zhihu-hot",
+        "name": "知乎热榜",
+        "type": "hot",
+        "url": "https://www.zhihu.com/hot",
+        "enabled": true
+      },
+      {
+        "id": "wechat-topics",
+        "name": "公众号常青选题库",
+        "type": "curated",
+        "url": "",
+        "enabled": true
+      }
+    ]
+  },
+  "topics": [
+    {
+      "id": "topic-hot-gpt63",
+      "title": "GPT-6.3 Astra 发布后，这 3 类岗位正在被重构",
+      "summary": "从音视频原生理解到 Persistent 长程模式，拆解新模型对内容、研发与运营岗位的真实影响。",
+      "category": "hot",
+      "source": "36氪 / OpenAI",
+      "baseScore": 96,
+      "publishedAt": "2026-12-25",
+      "used": true,
+      "usedAt": "2026-12-25T10:14:02.014Z",
+      "usedDraftId": "draft_my2u2e59_LVhKNg"
+    },
+    {
+      "id": "topic-hot-deepseek",
+      "title": "DeepSeek-V4.1-Flash-1214 开源：1M 上下文 + CUA 的性价比有多高",
+      "summary": "对比 OpenAI、Claude 与国产旗舰，给出一张可落地的模型选型表。",
+      "category": "hot",
+      "source": "量子位 / DeepSeek",
+      "baseScore": 94,
+      "publishedAt": "2026-12-25",
+      "used": true,
+      "usedAt": "2026-12-25T23:30:11.991Z",
+      "usedDraftId": "draft_my3mi9p3_vlKmjQ"
+    },
+    {
+      "id": "topic-hot-seed22",
+      "title": "字节 Seed 2.2 Turbo 没公布跑分，为什么仍值得关注",
+      "summary": "从 1024K 上下文、音频输入与多模态 Agent 看字节的落地路线。",
+      "category": "hot",
+      "source": "机器之心 / 火山引擎",
+      "baseScore": 90,
+      "publishedAt": "2026-12-24",
+      "used": false,
+      "usedAt": null,
+      "usedDraftId": null
+    },
+    {
+      "id": "topic-practical-tools",
+      "title": "5 个免费 AI 工具，让我每天少干 2 小时",
+      "summary": "覆盖选题、排版、配图与会议纪要，每个工具附真实使用场景与避坑提示。",
+      "category": "practical",
+      "source": "公众号常青选题库",
+      "baseScore": 95,
+      "publishedAt": "2026-12-23",
+      "used": true,
+      "usedAt": "2026-12-25T10:32:46.433Z",
+      "usedDraftId": "draft_my2uqhr5_B1lJUg"
+    },
+    {
+      "id": "topic-practical-prompt",
+      "title": "公众号选题没流量？这 7 个标题模板直接套",
+      "summary": "数字 + 结果、悬念 + 反转、身份 + 警告等模板，附 2026 年实测案例。",
+      "category": "practical",
+      "source": "公众号常青选题库",
+      "baseScore": 93,
+      "publishedAt": "2026-12-22",
+      "used": false,
+      "usedAt": null,
+      "usedDraftId": null
+    },
+    {
+      "id": "topic-practical-ip",
+      "title": "公众号自动更新避坑：IP 白名单、草稿箱与群发限制一次讲清",
+      "summary": "个人未认证订阅号 48001、认证号每日 1 次群发，以及为什么建议“先草稿再人工发表”。",
+      "category": "practical",
+      "source": "公众号常青选题库",
+      "baseScore": 91,
+      "publishedAt": "2026-12-21",
+      "used": false,
+      "usedAt": null,
+      "usedDraftId": null
+    },
+    {
+      "id": "topic-practical-agent",
+      "title": "从 0 搭一个每日更新的公众号 Agent：Windows 任务计划 + 飞书审核",
+      "summary": "用任务计划程序、草稿箱接口和飞书审批串起最小可用闭环。",
+      "category": "practical",
+      "source": "公众号常青选题库",
+      "baseScore": 89,
+      "publishedAt": "2026-12-20",
+      "used": false,
+      "usedAt": null,
+      "usedDraftId": null
+    },
+    {
+      "id": "topic-emotion-35",
+      "title": "月薪 3 万的 AI 工程师，正在被月薪 8 千的 Agent 取代？",
+      "summary": "从岗位技能要求变化看普通人的机会与焦虑，给出三条可执行的升级路径。",
+      "category": "emotion",
+      "source": "知乎热榜",
+      "baseScore": 92,
+      "publishedAt": "2026-12-24",
+      "used": false,
+      "usedAt": null,
+      "usedDraftId": null
+    },
+    {
+      "id": "topic-emotion-30days",
+      "title": "我让 AI 自动写公众号 30 天，结果出乎意料",
+      "summary": "真实记录点击率、掉粉与人工审稿成本，复盘哪些环节不能全自动。",
+      "category": "emotion",
+      "source": "公众号热榜",
+      "baseScore": 90,
+      "publishedAt": "2026-12-23",
+      "used": false,
+      "usedAt": null,
+      "usedDraftId": null
+    },
+    {
+      "id": "topic-emotion-career",
+      "title": "35 岁以后，千万别再这样投简历",
+      "summary": "结合 AI 岗位招聘数据，聊聊中年职场人的转型方向与简历写法。",
+      "category": "emotion",
+      "source": "知乎热榜",
+      "baseScore": 86,
+      "publishedAt": "2026-12-22",
+      "used": false,
+      "usedAt": null,
+      "usedDraftId": null
+    }
+  ],
+  "drafts": [
+    {
+      "id": "draft_my2u2e59_LVhKNg",
+      "runId": "run_my2u2e2r_BIOJCg",
+      "title": "GPT-6.3 Astra 发布后，这 3 类岗位正在被重构：普通人能抓住的 3 个机会",
+      "titleCandidates": [
+        {
+          "id": "title-1",
+          "text": "GPT-6.3 Astra 发布后，这 3 类岗位正在被重构（附 3 个可直接套用的模板）",
+          "score": 55,
+          "reasons": [
+            "包含具体数字",
+            "触发好奇或痛点",
+            "标题偏长，可能被截断"
+          ]
+        },
+        {
+          "id": "title-2",
+          "text": "我试了 7 天：GPT-6.3 Astra 发布后，这 3 类岗位正在被重构，结论和你想的不一样",
+          "score": 55,
+          "reasons": [
+            "包含具体数字",
+            "触发好奇或痛点",
+            "标题偏长，可能被截断"
+          ]
+        },
+        {
+          "id": "title-3",
+          "text": "别再踩坑了：GPT-6.3 Astra 发布后，这 3 类岗位正在被重构，一篇讲透",
+          "score": 55,
+          "reasons": [
+            "包含具体数字",
+            "触发好奇或痛点",
+            "标题偏长，可能被截断"
+          ]
+        },
+        {
+          "id": "title-4",
+          "text": "GPT-6.3 Astra 发布后，这 3 类岗位正在被重构：普通人能抓住的 3 个机会",
+          "score": 85,
+          "reasons": [
+            "包含具体数字",
+            "命中具体人群标签",
+            "明确利益点",
+            "触发好奇或痛点",
+            "标题偏长，可能被截断"
+          ]
+        },
+        {
+          "id": "title-5",
+          "text": "2026 最新：GPT-6.3 Astra 发布后，这 3 类岗位正在被重构，看完少走 2 年弯路",
+          "score": 55,
+          "reasons": [
+            "包含具体数字",
+            "触发好奇或痛点",
+            "标题偏长，可能被截断"
+          ]
+        },
+        {
+          "id": "title-6",
+          "text": "GPT-6.3 Astra 发布后，这 3 类岗位正在被重构，为什么现在必须看懂？",
+          "score": 55,
+          "reasons": [
+            "包含具体数字",
+            "触发好奇或痛点",
+            "标题偏长，可能被截断"
+          ]
+        },
+        {
+          "id": "title-7",
+          "text": "实测 GPT-6.3 Astra 发布后，这 3 类岗位正在被重构：3 个工具 + 1 套流程，效率翻倍",
+          "score": 70,
+          "reasons": [
+            "包含具体数字",
+            "明确利益点",
+            "触发好奇或痛点",
+            "标题偏长，可能被截断"
+          ]
+        },
+        {
+          "id": "title-8",
+          "text": "从 0 到 1 拆解：GPT-6.3 Astra 发布后，这 3 类岗位正在被重构，建议收藏",
+          "score": 70,
+          "reasons": [
+            "包含具体数字",
+            "明确利益点",
+            "触发好奇或痛点",
+            "标题偏长，可能被截断"
+          ]
+        },
+        {
+          "id": "title-9",
+          "text": "GPT-6.3 Astra 发布后，这 3 类岗位正在被重构？先看完这 5 个真相",
+          "score": 55,
+          "reasons": [
+            "包含具体数字",
+            "触发好奇或痛点",
+            "标题偏长，可能被截断"
+          ]
+        },
+        {
+          "id": "title-10",
+          "text": "AI 时代生存指南：GPT-6.3 Astra 发布后，这 3 类岗位正在被重构",
+          "score": 55,
+          "reasons": [
+            "包含具体数字",
+            "触发好奇或痛点",
+            "标题偏长，可能被截断"
+          ]
+        }
+      ],
+      "chosenTitleId": "title-4",
+      "titleScore": 85,
+      "digest": "热点解读｜从音视频原生理解到 Persistent 长程模式，拆解新模型对内容、研发与运营岗位的真实影响。",
+      "sections": [
+        {
+          "heading": "为什么这件事值得现在看",
+          "paragraphs": [
+            "过去一周，围绕「GPT-6.3 Astra 发布后，这 3 类岗位正在被重构」的讨论明显升温。从音视频原生理解到 Persistent 长程模式，拆解新模型对内容、研发与运营岗位的真实影响。",
+            "对大多数读者来说，真正重要的不是新闻本身，而是它会不会改变你的工作方式、收入结构或内容选题。"
+          ]
+        },
+        {
+          "heading": "3 个关键变化",
+          "paragraphs": [
+            "第一，能力门槛正在从“会用工具”转向“能定义问题并验收结果”。同样一句指令，能否拆成可验证的步骤，决定了产出质量。",
+            "第二，成本结构发生变化。模型调用、内容生产与审核流程都可以被编排，但低质量自动化的代价也在放大。",
+            "第三，人工审核仍然是性价比最高的一步。尤其在公众号场景，标题、封面与事实核查建议保留人工确认。"
+          ]
+        },
+        {
+          "heading": "给你的可执行清单",
+          "paragraphs": [
+            "1. 固定每天 30 分钟，把重复劳动列出来并标出可自动化的部分。",
+            "2. 先做一个最小闭环：抓取选题 → 生成初稿 → 人工审核 → 存草稿箱。",
+            "3. 把审核与通知接入团队常用工具，例如飞书审批与消息卡片。"
+          ]
+        }
+      ],
+      "cta": "如果这篇内容对你有帮助，欢迎点个「在看」或转发给同样在做内容的朋友；星标公众号，明天继续更新。",
+      "contentHtml": "<section style=\"max-width: 680px; margin: 0 auto; padding: 8px 4px; font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;\">\n  <p style=\"margin: 0 0 6px; font-size: 12px; letter-spacing: 0.08em; color: #1f9d74;\">热点解读</p>\n  <h1 style=\"margin: 0 0 12px; font-size: 24px; line-height: 1.4; font-weight: 750; color: #121417;\">GPT-6.3 Astra 发布后，这 3 类岗位正在被重构：普通人能抓住的 3 个机会</h1>\n  <p style=\"margin: 0 0 18px; padding: 10px 12px; background: #f3f7f5; border-left: 3px solid #1f9d74; font-size: 13px; line-height: 1.7; color: #4a5568;\">热点解读｜从音视频原生理解到 Persistent 长程模式，拆解新模型对内容、研发与运营岗位的真实影响。</p>\n  \n    <section style=\"margin: 0 0 22px;\">\n      <h2 style=\"margin: 0 0 10px; font-size: 18px; font-weight: 700; line-height: 1.5; color: #1b1f2a;\">为什么这件事值得现在看</h2>\n      <p style=\"margin: 0 0 10px; font-size: 15px; line-height: 1.85; color: #333a4a;\">过去一周，围绕「GPT-6.3 Astra 发布后，这 3 类岗位正在被重构」的讨论明显升温。从音视频原生理解到 Persistent 长程模式，拆解新模型对内容、研发与运营岗位的真实影响。</p>\n      <p style=\"margin: 0 0 10px; font-size: 15px; line-height: 1.85; color: #333a4a;\">对大多数读者来说，真正重要的不是新闻本身，而是它会不会改变你的工作方式、收入结构或内容选题。</p>\n    </section>\n    <section style=\"margin: 0 0 22px;\">\n      <h2 style=\"margin: 0 0 10px; font-size: 18px; font-weight: 700; line-height: 1.5; color: #1b1f2a;\">3 个关键变化</h2>\n      <p style=\"margin: 0 0 10px; font-size: 15px; line-height: 1.85; color: #333a4a;\">第一，能力门槛正在从“会用工具”转向“能定义问题并验收结果”。同样一句指令，能否拆成可验证的步骤，决定了产出质量。</p>\n      <p style=\"margin: 0 0 10px; font-size: 15px; line-height: 1.85; color: #333a4a;\">第二，成本结构发生变化。模型调用、内容生产与审核流程都可以被编排，但低质量自动化的代价也在放大。</p>\n      <p style=\"margin: 0 0 10px; font-size: 15px; line-height: 1.85; color: #333a4a;\">第三，人工审核仍然是性价比最高的一步。尤其在公众号场景，标题、封面与事实核查建议保留人工确认。</p>\n    </section>\n    <section style=\"margin: 0 0 22px;\">\n      <h2 style=\"margin: 0 0 10px; font-size: 18px; font-weight: 700; line-height: 1.5; color: #1b1f2a;\">给你的可执行清单</h2>\n      <p style=\"margin: 0 0 10px; font-size: 15px; line-height: 1.85; color: #333a4a;\">1. 固定每天 30 分钟，把重复劳动列出来并标出可自动化的部分。</p>\n      <p style=\"margin: 0 0 10px; font-size: 15px; line-height: 1.85; color: #333a4a;\">2. 先做一个最小闭环：抓取选题 → 生成初稿 → 人工审核 → 存草稿箱。</p>\n      <p style=\"margin: 0 0 10px; font-size: 15px; line-height: 1.85; color: #333a4a;\">3. 把审核与通知接入团队常用工具，例如飞书审批与消息卡片。</p>\n    </section>\n  <section style=\"margin: 26px 0 0; padding: 14px 16px; border-radius: 10px; background: #f5f7fb;\">\n    <p style=\"margin: 0; font-size: 14px; line-height: 1.8; color: #2b3445;\">如果这篇内容对你有帮助，欢迎点个「在看」或转发给同样在做内容的朋友；星标公众号，明天继续更新。</p>\n  </section>\n  <p style=\"margin: 18px 0 0; font-size: 12px; line-height: 1.7; color: #8a93a6;\">选题来源：36氪 / OpenAI · 本文由 AI 生成并经人工审核后发布</p>\n</section>",
+      "coverSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"900\" height=\"383\" viewBox=\"0 0 900 383\">\n  <defs>\n    <linearGradient id=\"bg\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#102a43\"/>\n      <stop offset=\"1\" stop-color=\"#e0455a\"/>\n    </linearGradient>\n  </defs>\n  <rect width=\"900\" height=\"383\" rx=\"24\" fill=\"url(#bg)\"/>\n  <circle cx=\"760\" cy=\"86\" r=\"150\" fill=\"#ffffff\" opacity=\"0.08\"/>\n  <circle cx=\"820\" cy=\"300\" r=\"110\" fill=\"#ffffff\" opacity=\"0.06\"/>\n  <rect x=\"48\" y=\"52\" width=\"176\" height=\"38\" rx=\"19\" fill=\"#ffffff\" opacity=\"0.16\"/>\n  <text x=\"136\" y=\"77\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"600\" fill=\"#ffffff\" font-family=\"'PingFang SC','Microsoft YaHei',sans-serif\">热点解读</text>\n  <text x=\"48\" y=\"190\" font-size=\"38\" font-weight=\"700\" fill=\"#ffffff\" font-family=\"'PingFang SC','Microsoft YaHei',sans-serif\">GPT-6.3 Astra </text>\n  <text x=\"48\" y=\"246\" font-size=\"38\" font-weight=\"700\" fill=\"#ffffff\" font-family=\"'PingFang SC','Microsoft YaHei',sans-serif\">发布后，这 3 类岗位正在被</text>\n  <text x=\"48\" y=\"302\" font-size=\"38\" font-weight=\"700\" fill=\"#ffffff\" font-family=\"'PingFang SC','Microsoft YaHei',sans-serif\">重构：普通人能抓住的 3 个</text>\n  <text x=\"48\" y=\"340\" font-size=\"18\" fill=\"#ffffff\" opacity=\"0.78\" font-family=\"'PingFang SC','Microsoft YaHei',sans-serif\">36氪 / OpenAI · 每日更新</text>\n</svg>",
+      "generator": "mock",
+      "topicId": "topic-hot-gpt63",
+      "topicSnapshot": {
+        "title": "GPT-6.3 Astra 发布后，这 3 类岗位正在被重构",
+        "category": "hot",
+        "source": "36氪 / OpenAI"
+      },
+      "status": "review_sent",
+      "wechat": {
+        "mode": "mock",
+        "mediaId": "mock_media_iJtzI7EHYAcf5R4c",
+        "thumbMediaId": "mock_thumb_nCwYKcqt5839",
+        "pushedAt": "2026-12-25T10:14:02.038Z",
+        "warning": "当前为演示模式（未配置公众号 AppID/AppSecret），草稿仅保存在本地，不会真正写入公众号草稿箱。"
+      },
+      "feishuReview": {
+        "status": "pending",
+        "channel": "mock",
+        "sentAt": "2026-12-25T10:16:54.579Z",
+        "instanceId": "mock_ap_NX6g6OA"
+      },
+      "publishedAt": null,
+      "warnings": [],
+      "createdAt": "2026-12-25T10:14:02.014Z",
+      "updatedAt": "2026-12-25T10:16:54.579Z"
+    },
+    {
+      "id": "draft_my2uqhr5_B1lJUg",
+      "runId": "run_my2uqhoc_o2wsxA",
+      "title": "5 个免费 AI 工具，让我每天少干 2 小时（附 3 个可直接套用的模板）",
+      "titleCandidates": [
+        {
+          "id": "title-1",
+          "text": "5 个免费 AI 工具，让我每天少干 2 小时（附 3 个可直接套用的模板）",
+          "score": 70,
+          "reasons": [
+            "包含具体数字",
+            "明确利益点",
+            "触发好奇或痛点",
+            "标题偏长，可能被截断"
+          ]
+        },
+        {
+          "id": "title-2",
+          "text": "我试了 7 天：5 个免费 AI 工具，让我每天少干 2 小时，结论和你想的不一样",
+          "score": 55,
+          "reasons": [
+            "包含具体数字",
+            "明确利益点",
+            "标题偏长，可能被截断"
+          ]
+        },
+        {
+          "id": "title-3",
+          "text": "别再踩坑了：5 个免费 AI 工具，让我每天少干 2 小时，一篇讲透",
+          "score": 70,
+          "reasons": [
+            "包含具体数字",
+            "明确利益点",
+            "触发好奇或痛点",
+            "标题偏长，可能被截断"
+          ]
+        },
+        {
+          "id": "title-4",
+          "text": "5 个免费 AI 工具，让我每天少干 2 小时：普通人能抓住的 3 个机会",
+          "score": 70,
+          "reasons": [
+            "包含具体数字",
+            "命中具体人群标签",
+            "明确利益点",
+            "标题偏长，可能被截断"
+          ]
+        },
+        {
+          "id": "title-5",
+          "text": "2026 最新：5 个免费 AI 工具，让我每天少干 2 小时，看完少走 2 年弯路",
+          "score": 55,
+          "reasons": [
+            "包含具体数字",
+            "明确利益点",
+            "标题偏长，可能被截断"
+          ]
+        },
+        {
+          "id": "title-6",
+          "text": "5 个免费 AI 工具，让我每天少干 2 小时，为什么现在必须看懂？",
+          "score": 70,
+          "reasons": [
+            "包含具体数字",
+            "明确利益点",
+            "触发好奇或痛点",
+            "标题偏长，可能被截断"
+          ]
+        },
+        {
+          "id": "title-7",
+          "text": "实测 5 个免费 AI 工具，让我每天少干 2 小时：3 个工具 + 1 套流程，效率翻倍",
+          "score": 55,
+          "reasons": [
+            "包含具体数字",
+            "明确利益点",
+            "标题偏长，可能被截断"
+          ]
+        },
+        {
+          "id": "title-8",
+          "text": "从 0 到 1 拆解：5 个免费 AI 工具，让我每天少干 2 小时，建议收藏",
+          "score": 55,
+          "reasons": [
+            "包含具体数字",
+            "明确利益点",
+            "标题偏长，可能被截断"
+          ]
+        },
+        {
+          "id": "title-9",
+          "text": "5 个免费 AI 工具，让我每天少干 2 小时？先看完这 5 个真相",
+          "score": 70,
+          "reasons": [
+            "包含具体数字",
+            "明确利益点",
+            "触发好奇或痛点",
+            "标题偏长，可能被截断"
+          ]
+        },
+        {
+          "id": "title-10",
+          "text": "AI 时代生存指南：5 个免费 AI 工具，让我每天少干 2 小时",
+          "score": 55,
+          "reasons": [
+            "包含具体数字",
+            "明确利益点",
+            "标题偏长，可能被截断"
+          ]
+        }
+      ],
+      "chosenTitleId": "title-1",
+      "titleScore": 70,
+      "digest": "干货避坑｜覆盖选题、排版、配图与会议纪要，每个工具附真实使用场景与避坑提示。",
+      "sections": [
+        {
+          "heading": "为什么这件事值得现在看",
+          "paragraphs": [
+            "过去一周，围绕「5 个免费 AI 工具，让我每天少干 2 小时」的讨论明显升温。覆盖选题、排版、配图与会议纪要，每个工具附真实使用场景与避坑提示。",
+            "对大多数读者来说，真正重要的不是新闻本身，而是它会不会改变你的工作方式、收入结构或内容选题。"
+          ]
+        },
+        {
+          "heading": "3 个关键变化",
+          "paragraphs": [
+            "第一，能力门槛正在从“会用工具”转向“能定义问题并验收结果”。同样一句指令，能否拆成可验证的步骤，决定了产出质量。",
+            "第二，成本结构发生变化。模型调用、内容生产与审核流程都可以被编排，但低质量自动化的代价也在放大。",
+            "第三，人工审核仍然是性价比最高的一步。尤其在公众号场景，标题、封面与事实核查建议保留人工确认。"
+          ]
+        },
+        {
+          "heading": "给你的可执行清单",
+          "paragraphs": [
+            "1. 固定每天 30 分钟，把重复劳动列出来并标出可自动化的部分。",
+            "2. 先做一个最小闭环：抓取选题 → 生成初稿 → 人工审核 → 存草稿箱。",
+            "3. 把审核与通知接入团队常用工具，例如飞书审批与消息卡片。"
+          ]
+        }
+      ],
+      "cta": "如果这篇内容对你有帮助，欢迎点个「在看」或转发给同样在做内容的朋友；星标公众号，明天继续更新。",
+      "contentHtml": "<section style=\"max-width: 680px; margin: 0 auto; padding: 8px 4px; font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;\">\n  <p style=\"margin: 0 0 6px; font-size: 12px; letter-spacing: 0.08em; color: #1f9d74;\">干货避坑</p>\n  <h1 style=\"margin: 0 0 12px; font-size: 24px; line-height: 1.4; font-weight: 750; color: #121417;\">5 个免费 AI 工具，让我每天少干 2 小时（附 3 个可直接套用的模板）</h1>\n  <p style=\"margin: 0 0 18px; padding: 10px 12px; background: #f3f7f5; border-left: 3px solid #1f9d74; font-size: 13px; line-height: 1.7; color: #4a5568;\">干货避坑｜覆盖选题、排版、配图与会议纪要，每个工具附真实使用场景与避坑提示。</p>\n  \n    <section style=\"margin: 0 0 22px;\">\n      <h2 style=\"margin: 0 0 10px; font-size: 18px; font-weight: 700; line-height: 1.5; color: #1b1f2a;\">为什么这件事值得现在看</h2>\n      <p style=\"margin: 0 0 10px; font-size: 15px; line-height: 1.85; color: #333a4a;\">过去一周，围绕「5 个免费 AI 工具，让我每天少干 2 小时」的讨论明显升温。覆盖选题、排版、配图与会议纪要，每个工具附真实使用场景与避坑提示。</p>\n      <p style=\"margin: 0 0 10px; font-size: 15px; line-height: 1.85; color: #333a4a;\">对大多数读者来说，真正重要的不是新闻本身，而是它会不会改变你的工作方式、收入结构或内容选题。</p>\n    </section>\n    <section style=\"margin: 0 0 22px;\">\n      <h2 style=\"margin: 0 0 10px; font-size: 18px; font-weight: 700; line-height: 1.5; color: #1b1f2a;\">3 个关键变化</h2>\n      <p style=\"margin: 0 0 10px; font-size: 15px; line-height: 1.85; color: #333a4a;\">第一，能力门槛正在从“会用工具”转向“能定义问题并验收结果”。同样一句指令，能否拆成可验证的步骤，决定了产出质量。</p>\n      <p style=\"margin: 0 0 10px; font-size: 15px; line-height: 1.85; color: #333a4a;\">第二，成本结构发生变化。模型调用、内容生产与审核流程都可以被编排，但低质量自动化的代价也在放大。</p>\n      <p style=\"margin: 0 0 10px; font-size: 15px; line-height: 1.85; color: #333a4a;\">第三，人工审核仍然是性价比最高的一步。尤其在公众号场景，标题、封面与事实核查建议保留人工确认。</p>\n    </section>\n    <section style=\"margin: 0 0 22px;\">\n      <h2 style=\"margin: 0 0 10px; font-size: 18px; font-weight: 700; line-height: 1.5; color: #1b1f2a;\">给你的可执行清单</h2>\n      <p style=\"margin: 0 0 10px; font-size: 15px; line-height: 1.85; color: #333a4a;\">1. 固定每天 30 分钟，把重复劳动列出来并标出可自动化的部分。</p>\n      <p style=\"margin: 0 0 10px; font-size: 15px; line-height: 1.85; color: #333a4a;\">2. 先做一个最小闭环：抓取选题 → 生成初稿 → 人工审核 → 存草稿箱。</p>\n      <p style=\"margin: 0 0 10px; font-size: 15px; line-height: 1.85; color: #333a4a;\">3. 把审核与通知接入团队常用工具，例如飞书审批与消息卡片。</p>\n    </section>\n  <section style=\"margin: 26px 0 0; padding: 14px 16px; border-radius: 10px; background: #f5f7fb;\">\n    <p style=\"margin: 0; font-size: 14px; line-height: 1.8; color: #2b3445;\">如果这篇内容对你有帮助，欢迎点个「在看」或转发给同样在做内容的朋友；星标公众号，明天继续更新。</p>\n  </section>\n  <p style=\"margin: 18px 0 0; font-size: 12px; line-height: 1.7; color: #8a93a6;\">选题来源：公众号常青选题库 · 本文由 AI 生成并经人工审核后发布</p>\n</section>",
+      "coverSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"900\" height=\"383\" viewBox=\"0 0 900 383\">\n  <defs>\n    <linearGradient id=\"bg\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#102a43\"/>\n      <stop offset=\"1\" stop-color=\"#1f9d74\"/>\n    </linearGradient>\n  </defs>\n  <rect width=\"900\" height=\"383\" rx=\"24\" fill=\"url(#bg)\"/>\n  <circle cx=\"760\" cy=\"86\" r=\"150\" fill=\"#ffffff\" opacity=\"0.08\"/>\n  <circle cx=\"820\" cy=\"300\" r=\"110\" fill=\"#ffffff\" opacity=\"0.06\"/>\n  <rect x=\"48\" y=\"52\" width=\"176\" height=\"38\" rx=\"19\" fill=\"#ffffff\" opacity=\"0.16\"/>\n  <text x=\"136\" y=\"77\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"600\" fill=\"#ffffff\" font-family=\"'PingFang SC','Microsoft YaHei',sans-serif\">干货避坑</text>\n  <text x=\"48\" y=\"190\" font-size=\"38\" font-weight=\"700\" fill=\"#ffffff\" font-family=\"'PingFang SC','Microsoft YaHei',sans-serif\">5 个免费 AI 工具，让我</text>\n  <text x=\"48\" y=\"246\" font-size=\"38\" font-weight=\"700\" fill=\"#ffffff\" font-family=\"'PingFang SC','Microsoft YaHei',sans-serif\">每天少干 2 小时（附 3 </text>\n  <text x=\"48\" y=\"302\" font-size=\"38\" font-weight=\"700\" fill=\"#ffffff\" font-family=\"'PingFang SC','Microsoft YaHei',sans-serif\">个可直接套用的模板）</text>\n  <text x=\"48\" y=\"340\" font-size=\"18\" fill=\"#ffffff\" opacity=\"0.78\" font-family=\"'PingFang SC','Microsoft YaHei',sans-serif\">公众号常青选题库 · 每日更新</text>\n</svg>",
+      "generator": "mock",
+      "topicId": "topic-practical-tools",
+      "topicSnapshot": {
+        "title": "5 个免费 AI 工具，让我每天少干 2 小时",
+        "category": "practical",
+        "source": "公众号常青选题库"
+      },
+      "status": "pushed",
+      "wechat": {
+        "mode": "mock",
+        "mediaId": "mock_media_a4FL3dcaAnwb87Pa",
+        "thumbMediaId": "mock_thumb_i3UK2QESCa9S",
+        "pushedAt": "2026-12-25T10:32:46.452Z",
+        "warning": "当前为演示模式（未配置公众号 AppID/AppSecret），草稿仅保存在本地，不会真正写入公众号草稿箱。"
+      },
+      "feishuReview": null,
+      "publishedAt": null,
+      "warnings": [],
+      "createdAt": "2026-12-25T10:32:46.433Z",
+      "updatedAt": "2026-12-25T10:32:46.452Z"
+    },
+    {
+      "id": "draft_my3mi9p3_vlKmjQ",
+      "runId": "run_my3mi91d_CBofGw",
+      "title": "DeepSeek-V4.1-Flash-1214 开源：1M 上下文 + CUA 的性价比有多高：普通人能抓住的 3 个机会",
+      "titleCandidates": [
+        {
+          "id": "title-1",
+          "text": "DeepSeek-V4.1-Flash-1214 开源：1M 上下文 + CUA 的性价比有多高（附 3 个可直接套用的模板）",
+          "score": 55,
+          "reasons": [
+            "包含具体数字",
+            "触发好奇或痛点",
+            "标题偏长，可能被截断"
+          ]
+        },
+        {
+          "id": "title-2",
+          "text": "我试了 7 天：DeepSeek-V4.1-Flash-1214 开源：1M 上下文 + CUA 的性价比有多高，结论和你想的不",
+          "score": 40,
+          "reasons": [
+            "包含具体数字",
+            "标题偏长，可能被截断"
+          ]
+        },
+        {
+          "id": "title-3",
+          "text": "别再踩坑了：DeepSeek-V4.1-Flash-1214 开源：1M 上下文 + CUA 的性价比有多高，一篇讲透",
+          "score": 55,
+          "reasons": [
+            "包含具体数字",
+            "触发好奇或痛点",
+            "标题偏长，可能被截断"
+          ]
+        },
+        {
+          "id": "title-4",
+          "text": "DeepSeek-V4.1-Flash-1214 开源：1M 上下文 + CUA 的性价比有多高：普通人能抓住的 3 个机会",
+          "score": 70,
+          "reasons": [
+            "包含具体数字",
+            "命中具体人群标签",
+            "明确利益点",
+            "标题偏长，可能被截断"
+          ]
+        },
+        {
+          "id": "title-5",
+          "text": "2026 最新：DeepSeek-V4.1-Flash-1214 开源：1M 上下文 + CUA 的性价比有多高，看完少走 2 ",
+          "score": 40,
+          "reasons": [
+            "包含具体数字",
+            "标题偏长，可能被截断"
+          ]
+        },
+        {
+          "id": "title-6",
+          "text": "DeepSeek-V4.1-Flash-1214 开源：1M 上下文 + CUA 的性价比有多高，为什么现在必须看懂？",
+          "score": 55,
+          "reasons": [
+            "包含具体数字",
+            "触发好奇或痛点",
+            "标题偏长，可能被截断"
+          ]
+        },
+        {
+          "id": "title-7",
+          "text": "实测 DeepSeek-V4.1-Flash-1214 开源：1M 上下文 + CUA 的性价比有多高：3 个工具 + 1 套流",
+          "score": 55,
+          "reasons": [
+            "包含具体数字",
+            "明确利益点",
+            "标题偏长，可能被截断"
+          ]
+        },
+        {
+          "id": "title-8",
+          "text": "从 0 到 1 拆解：DeepSeek-V4.1-Flash-1214 开源：1M 上下文 + CUA 的性价比有多高，建议收藏",
+          "score": 55,
+          "reasons": [
+            "包含具体数字",
+            "明确利益点",
+            "标题偏长，可能被截断"
+          ]
+        },
+        {
+          "id": "title-9",
+          "text": "DeepSeek-V4.1-Flash-1214 开源：1M 上下文 + CUA 的性价比有多高？先看完这 5 个真相",
+          "score": 55,
+          "reasons": [
+            "包含具体数字",
+            "触发好奇或痛点",
+            "标题偏长，可能被截断"
+          ]
+        },
+        {
+          "id": "title-10",
+          "text": "AI 时代生存指南：DeepSeek-V4.1-Flash-1214 开源：1M 上下文 + CUA 的性价比有多高",
+          "score": 40,
+          "reasons": [
+            "包含具体数字",
+            "标题偏长，可能被截断"
+          ]
+        }
+      ],
+      "chosenTitleId": "title-4",
+      "titleScore": 70,
+      "digest": "热点解读｜对比 OpenAI、Claude 与国产旗舰，给出一张可落地的模型选型表。",
+      "sections": [
+        {
+          "heading": "为什么这件事值得现在看",
+          "paragraphs": [
+            "过去一周，围绕「DeepSeek-V4.1-Flash-1214 开源：1M 上下文 + CUA 的性价比有多高」的讨论明显升温。对比 OpenAI、Claude 与国产旗舰，给出一张可落地的模型选型表。",
+            "对大多数读者来说，真正重要的不是新闻本身，而是它会不会改变你的工作方式、收入结构或内容选题。"
+          ]
+        },
+        {
+          "heading": "3 个关键变化",
+          "paragraphs": [
+            "第一，能力门槛正在从“会用工具”转向“能定义问题并验收结果”。同样一句指令，能否拆成可验证的步骤，决定了产出质量。",
+            "第二，成本结构发生变化。模型调用、内容生产与审核流程都可以被编排，但低质量自动化的代价也在放大。",
+            "第三，人工审核仍然是性价比最高的一步。尤其在公众号场景，标题、封面与事实核查建议保留人工确认。"
+          ]
+        },
+        {
+          "heading": "给你的可执行清单",
+          "paragraphs": [
+            "1. 固定每天 30 分钟，把重复劳动列出来并标出可自动化的部分。",
+            "2. 先做一个最小闭环：抓取选题 → 生成初稿 → 人工审核 → 存草稿箱。",
+            "3. 把审核与通知接入团队常用工具，例如飞书审批与消息卡片。"
+          ]
+        }
+      ],
+      "cta": "如果这篇内容对你有帮助，欢迎点个「在看」或转发给同样在做内容的朋友；星标公众号，明天继续更新。",
+      "contentHtml": "<section style=\"max-width: 680px; margin: 0 auto; padding: 8px 4px; font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;\">\n  <p style=\"margin: 0 0 6px; font-size: 12px; letter-spacing: 0.08em; color: #1f9d74;\">热点解读</p>\n  <h1 style=\"margin: 0 0 12px; font-size: 24px; line-height: 1.4; font-weight: 750; color: #121417;\">DeepSeek-V4.1-Flash-1214 开源：1M 上下文 + CUA 的性价比有多高：普通人能抓住的 3 个机会</h1>\n  <p style=\"margin: 0 0 18px; padding: 10px 12px; background: #f3f7f5; border-left: 3px solid #1f9d74; font-size: 13px; line-height: 1.7; color: #4a5568;\">热点解读｜对比 OpenAI、Claude 与国产旗舰，给出一张可落地的模型选型表。</p>\n  \n    <section style=\"margin: 0 0 22px;\">\n      <h2 style=\"margin: 0 0 10px; font-size: 18px; font-weight: 700; line-height: 1.5; color: #1b1f2a;\">为什么这件事值得现在看</h2>\n      <p style=\"margin: 0 0 10px; font-size: 15px; line-height: 1.85; color: #333a4a;\">过去一周，围绕「DeepSeek-V4.1-Flash-1214 开源：1M 上下文 + CUA 的性价比有多高」的讨论明显升温。对比 OpenAI、Claude 与国产旗舰，给出一张可落地的模型选型表。</p>\n      <p style=\"margin: 0 0 10px; font-size: 15px; line-height: 1.85; color: #333a4a;\">对大多数读者来说，真正重要的不是新闻本身，而是它会不会改变你的工作方式、收入结构或内容选题。</p>\n    </section>\n    <section style=\"margin: 0 0 22px;\">\n      <h2 style=\"margin: 0 0 10px; font-size: 18px; font-weight: 700; line-height: 1.5; color: #1b1f2a;\">3 个关键变化</h2>\n      <p style=\"margin: 0 0 10px; font-size: 15px; line-height: 1.85; color: #333a4a;\">第一，能力门槛正在从“会用工具”转向“能定义问题并验收结果”。同样一句指令，能否拆成可验证的步骤，决定了产出质量。</p>\n      <p style=\"margin: 0 0 10px; font-size: 15px; line-height: 1.85; color: #333a4a;\">第二，成本结构发生变化。模型调用、内容生产与审核流程都可以被编排，但低质量自动化的代价也在放大。</p>\n      <p style=\"margin: 0 0 10px; font-size: 15px; line-height: 1.85; color: #333a4a;\">第三，人工审核仍然是性价比最高的一步。尤其在公众号场景，标题、封面与事实核查建议保留人工确认。</p>\n    </section>\n    <section style=\"margin: 0 0 22px;\">\n      <h2 style=\"margin: 0 0 10px; font-size: 18px; font-weight: 700; line-height: 1.5; color: #1b1f2a;\">给你的可执行清单</h2>\n      <p style=\"margin: 0 0 10px; font-size: 15px; line-height: 1.85; color: #333a4a;\">1. 固定每天 30 分钟，把重复劳动列出来并标出可自动化的部分。</p>\n      <p style=\"margin: 0 0 10px; font-size: 15px; line-height: 1.85; color: #333a4a;\">2. 先做一个最小闭环：抓取选题 → 生成初稿 → 人工审核 → 存草稿箱。</p>\n      <p style=\"margin: 0 0 10px; font-size: 15px; line-height: 1.85; color: #333a4a;\">3. 把审核与通知接入团队常用工具，例如飞书审批与消息卡片。</p>\n    </section>\n  <section style=\"margin: 26px 0 0; padding: 14px 16px; border-radius: 10px; background: #f5f7fb;\">\n    <p style=\"margin: 0; font-size: 14px; line-height: 1.8; color: #2b3445;\">如果这篇内容对你有帮助，欢迎点个「在看」或转发给同样在做内容的朋友；星标公众号，明天继续更新。</p>\n  </section>\n  <p style=\"margin: 18px 0 0; font-size: 12px; line-height: 1.7; color: #8a93a6;\">选题来源：量子位 / DeepSeek · 本文由 AI 生成并经人工审核后发布</p>\n</section>",
+      "coverSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"900\" height=\"383\" viewBox=\"0 0 900 383\">\n  <defs>\n    <linearGradient id=\"bg\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#102a43\"/>\n      <stop offset=\"1\" stop-color=\"#e0455a\"/>\n    </linearGradient>\n  </defs>\n  <rect width=\"900\" height=\"383\" rx=\"24\" fill=\"url(#bg)\"/>\n  <circle cx=\"760\" cy=\"86\" r=\"150\" fill=\"#ffffff\" opacity=\"0.08\"/>\n  <circle cx=\"820\" cy=\"300\" r=\"110\" fill=\"#ffffff\" opacity=\"0.06\"/>\n  <rect x=\"48\" y=\"52\" width=\"176\" height=\"38\" rx=\"19\" fill=\"#ffffff\" opacity=\"0.16\"/>\n  <text x=\"136\" y=\"77\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"600\" fill=\"#ffffff\" font-family=\"'PingFang SC','Microsoft YaHei',sans-serif\">热点解读</text>\n  <text x=\"48\" y=\"190\" font-size=\"38\" font-weight=\"700\" fill=\"#ffffff\" font-family=\"'PingFang SC','Microsoft YaHei',sans-serif\">DeepSeek-V4.1-</text>\n  <text x=\"48\" y=\"246\" font-size=\"38\" font-weight=\"700\" fill=\"#ffffff\" font-family=\"'PingFang SC','Microsoft YaHei',sans-serif\">Flash-1214 开源：</text>\n  <text x=\"48\" y=\"302\" font-size=\"38\" font-weight=\"700\" fill=\"#ffffff\" font-family=\"'PingFang SC','Microsoft YaHei',sans-serif\">1M 上下文 + CUA 的</text>\n  <text x=\"48\" y=\"340\" font-size=\"18\" fill=\"#ffffff\" opacity=\"0.78\" font-family=\"'PingFang SC','Microsoft YaHei',sans-serif\">量子位 / DeepSeek · 每日更新</text>\n</svg>",
+      "generator": "mock",
+      "topicId": "topic-hot-deepseek",
+      "topicSnapshot": {
+        "title": "DeepSeek-V4.1-Flash-1214 开源：1M 上下文 + CUA 的性价比有多高",
+        "category": "hot",
+        "source": "量子位 / DeepSeek"
+      },
+      "status": "pushed",
+      "wechat": {
+        "mode": "mock",
+        "mediaId": "mock_media_lL43ZLaamNk9oIqS",
+        "thumbMediaId": "mock_thumb_7q_viazONC5i",
+        "pushedAt": "2026-12-25T23:30:12.195Z",
+        "warning": "当前为演示模式（未配置公众号 AppID/AppSecret），草稿仅保存在本地，不会真正写入公众号草稿箱。"
+      },
+      "feishuReview": null,
+      "publishedAt": null,
+      "warnings": [],
+      "createdAt": "2026-12-25T23:30:11.991Z",
+      "updatedAt": "2026-12-25T23:30:12.195Z"
+    }
+  ],
+  "runs": [
+    {
+      "id": "run_my2u2e2r_BIOJCg",
+      "trigger": "manual",
+      "status": "success",
+      "startedAt": "2026-12-25T10:14:01.923Z",
+      "finishedAt": "2026-12-25T10:14:02.058Z",
+      "steps": [
+        {
+          "id": "collect",
+          "label": "选题收集",
+          "status": "success",
+          "detail": "选题库共 10 个候选，来源均为可追溯公开信息",
+          "startedAt": "2026-12-25T10:14:01.937Z",
+          "finishedAt": "2026-12-25T10:14:01.945Z"
+        },
+        {
+          "id": "select",
+          "label": "选题筛选",
+          "status": "success",
+          "detail": "选中「GPT-6.3 Astra 发布后，这 3 类岗位正在被重构」（hot，加权分 96）；权重：热点 40 / 干货 40 / 情绪 20",
+          "startedAt": "2026-12-25T10:14:01.953Z",
+          "finishedAt": "2026-12-25T10:14:01.959Z"
+        },
+        {
+          "id": "write",
+          "label": "AI 写作",
+          "status": "success",
+          "detail": "演示模式模板生成：3 个小节，摘要 53 字",
+          "startedAt": "2026-12-25T10:14:01.966Z",
+          "finishedAt": "2026-12-25T10:14:01.974Z"
+        },
+        {
+          "id": "titles",
+          "label": "标题打分",
+          "status": "success",
+          "detail": "10 个候选，最高分 85 分《GPT-6.3 Astra 发布后，这 3 类岗位正在被重构：普通人能抓住的 3 个机会》",
+          "startedAt": "2026-12-25T10:14:01.980Z",
+          "finishedAt": "2026-12-25T10:14:01.989Z"
+        },
+        {
+          "id": "cover",
+          "label": "封面生成",
+          "status": "success",
+          "detail": "已生成 900×383 公众号封面预览（SVG 内联样式）",
+          "startedAt": "2026-12-25T10:14:01.994Z",
+          "finishedAt": "2026-12-25T10:14:02.002Z"
+        },
+        {
+          "id": "render",
+          "label": "排版渲染",
+          "status": "success",
+          "detail": "已生成公众号兼容 HTML（2658 字符）并保存草稿 draft_my2u2e59_LVhKNg",
+          "startedAt": "2026-12-25T10:14:02.008Z",
+          "finishedAt": "2026-12-25T10:14:02.021Z"
+        },
+        {
+          "id": "push",
+          "label": "推送公众号草稿箱",
+          "status": "success",
+          "detail": "演示模式：media_id=mock_media_iJtzI7EHYAcf5R4c；当前为演示模式（未配置公众号 AppID/AppSecret），草稿仅保存在本地，不会真正写入公众号草稿箱。",
+          "startedAt": "2026-12-25T10:14:02.027Z",
+          "finishedAt": "2026-12-25T10:14:02.044Z"
+        },
+        {
+          "id": "notify",
+          "label": "飞书审核通知",
+          "status": "skipped",
+          "detail": "未开启飞书通知；可在草稿箱点击「发送飞书审核」按提示授权发送",
+          "startedAt": null,
+          "finishedAt": "2026-12-25T10:14:02.052Z"
+        }
+      ],
+      "draftId": "draft_my2u2e59_LVhKNg",
+      "topicId": "topic-hot-gpt63",
+      "title": "GPT-6.3 Astra 发布后，这 3 类岗位正在被重构：普通人能抓住的 3 个机会",
+      "generator": "mock",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "id": "run_my2uqhoc_o2wsxA",
+      "trigger": "manual",
+      "status": "success",
+      "startedAt": "2026-12-25T10:32:46.332Z",
+      "finishedAt": "2026-12-25T10:32:46.472Z",
+      "steps": [
+        {
+          "id": "collect",
+          "label": "选题收集",
+          "status": "success",
+          "detail": "选题库共 10 个候选，来源均为可追溯公开信息",
+          "startedAt": "2026-12-25T10:32:46.359Z",
+          "finishedAt": "2026-12-25T10:32:46.365Z"
+        },
+        {
+          "id": "select",
+          "label": "选题筛选",
+          "status": "success",
+          "detail": "选中「5 个免费 AI 工具，让我每天少干 2 小时」（practical，加权分 95）；权重：热点 40 / 干货 40 / 情绪 20",
+          "startedAt": "2026-12-25T10:32:46.372Z",
+          "finishedAt": "2026-12-25T10:32:46.378Z"
+        },
+        {
+          "id": "write",
+          "label": "AI 写作",
+          "status": "success",
+          "detail": "演示模式模板生成：3 个小节，摘要 38 字",
+          "startedAt": "2026-12-25T10:32:46.385Z",
+          "finishedAt": "2026-12-25T10:32:46.391Z"
+        },
+        {
+          "id": "titles",
+          "label": "标题打分",
+          "status": "success",
+          "detail": "10 个候选，最高分 70 分《5 个免费 AI 工具，让我每天少干 2 小时（附 3 个可直接套用的模板）》",
+          "startedAt": "2026-12-25T10:32:46.398Z",
+          "finishedAt": "2026-12-25T10:32:46.405Z"
+        },
+        {
+          "id": "cover",
+          "label": "封面生成",
+          "status": "success",
+          "detail": "已生成 900×383 公众号封面预览（SVG 内联样式）",
+          "startedAt": "2026-12-25T10:32:46.412Z",
+          "finishedAt": "2026-12-25T10:32:46.419Z"
+        },
+        {
+          "id": "render",
+          "label": "排版渲染",
+          "status": "success",
+          "detail": "已生成公众号兼容 HTML（2611 字符）并保存草稿 draft_my2uqhr5_B1lJUg",
+          "startedAt": "2026-12-25T10:32:46.427Z",
+          "finishedAt": "2026-12-25T10:32:46.440Z"
+        },
+        {
+          "id": "push",
+          "label": "推送公众号草稿箱",
+          "status": "success",
+          "detail": "演示模式：media_id=mock_media_a4FL3dcaAnwb87Pa；当前为演示模式（未配置公众号 AppID/AppSecret），草稿仅保存在本地，不会真正写入公众号草稿箱。",
+          "startedAt": "2026-12-25T10:32:46.446Z",
+          "finishedAt": "2026-12-25T10:32:46.460Z"
+        },
+        {
+          "id": "notify",
+          "label": "飞书审核通知",
+          "status": "skipped",
+          "detail": "未开启飞书通知；可在草稿箱点击「发送飞书审核」按提示授权发送",
+          "startedAt": null,
+          "finishedAt": "2026-12-25T10:32:46.466Z"
+        }
+      ],
+      "draftId": "draft_my2uqhr5_B1lJUg",
+      "topicId": "topic-practical-tools",
+      "title": "5 个免费 AI 工具，让我每天少干 2 小时（附 3 个可直接套用的模板）",
+      "generator": "mock",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "id": "run_my3mi91d_CBofGw",
+      "trigger": "scheduled",
+      "status": "success",
+      "startedAt": "2026-12-25T23:30:11.137Z",
+      "finishedAt": "2026-12-25T23:30:12.537Z",
+      "steps": [
+        {
+          "id": "collect",
+          "label": "选题收集",
+          "status": "success",
+          "detail": "选题库共 10 个候选，来源均为可追溯公开信息",
+          "startedAt": "2026-12-25T23:30:11.211Z",
+          "finishedAt": "2026-12-25T23:30:11.281Z"
+        },
+        {
+          "id": "select",
+          "label": "选题筛选",
+          "status": "success",
+          "detail": "选中「DeepSeek-V4.1-Flash-1214 开源：1M 上下文 + CUA 的性价比有多高」（hot，加权分 94）；权重：热点 40 / 干货 40 / 情绪 20",
+          "startedAt": "2026-12-25T23:30:11.357Z",
+          "finishedAt": "2026-12-25T23:30:11.428Z"
+        },
+        {
+          "id": "write",
+          "label": "AI 写作",
+          "status": "success",
+          "detail": "演示模式模板生成：3 个小节，摘要 42 字",
+          "startedAt": "2026-12-25T23:30:11.498Z",
+          "finishedAt": "2026-12-25T23:30:11.570Z"
+        },
+        {
+          "id": "titles",
+          "label": "标题打分",
+          "status": "success",
+          "detail": "10 个候选，最高分 70 分《DeepSeek-V4.1-Flash-1214 开源：1M 上下文 + CUA 的性价比有多高：普通人能抓住的 3 个机会》",
+          "startedAt": "2026-12-25T23:30:11.640Z",
+          "finishedAt": "2026-12-25T23:30:11.711Z"
+        },
+        {
+          "id": "cover",
+          "label": "封面生成",
+          "status": "success",
+          "detail": "已生成 900×383 公众号封面预览（SVG 内联样式）",
+          "startedAt": "2026-12-25T23:30:11.783Z",
+          "finishedAt": "2026-12-25T23:30:11.851Z"
+        },
+        {
+          "id": "render",
+          "label": "排版渲染",
+          "status": "success",
+          "detail": "已生成公众号兼容 HTML（2674 字符）并保存草稿 draft_my3mi9p3_vlKmjQ",
+          "startedAt": "2026-12-25T23:30:11.923Z",
+          "finishedAt": "2026-12-25T23:30:12.060Z"
+        },
+        {
+          "id": "push",
+          "label": "推送公众号草稿箱",
+          "status": "success",
+          "detail": "演示模式：media_id=mock_media_lL43ZLaamNk9oIqS；当前为演示模式（未配置公众号 AppID/AppSecret），草稿仅保存在本地，不会真正写入公众号草稿箱。",
+          "startedAt": "2026-12-25T23:30:12.127Z",
+          "finishedAt": "2026-12-25T23:30:12.259Z"
+        },
+        {
+          "id": "notify",
+          "label": "飞书审核通知",
+          "status": "skipped",
+          "detail": "检测到飞书未授权，已跳过通知；可点击「发送飞书审核」触发授权",
+          "startedAt": "2026-12-25T23:30:12.330Z",
+          "finishedAt": "2026-12-25T23:30:12.473Z"
+        }
+      ],
+      "draftId": "draft_my3mi9p3_vlKmjQ",
+      "topicId": "topic-hot-deepseek",
+      "title": "DeepSeek-V4.1-Flash-1214 开源：1M 上下文 + CUA 的性价比有多高：普通人能抓住的 3 个机会",
+      "generator": "mock",
+      "warnings": [
+        "飞书未授权，已跳过审核通知；授权后可在草稿箱手动发送"
+      ],
+      "error": null
+    }
+  ],
+  "feishu": {
+    "link": null,
+    "pendingStates": {
+      "r5r2dripwXJlckoidbTnhj8r4j8QFAGB9DtiQ_hQ8Ds": {
+        "feature": "draft_review",
+        "redirectPath": "/drafts",
+        "codeVerifier": "SjDTgeid_9kqs2eL1x9fdAQoePmEgFrD9rz-1Icn1Ac",
+        "createdAt": "2026-12-25T10:37:20.602Z",
+        "expiresAt": "2026-12-25T10:42:20.602Z",
+        "mode": "mock"
+      },
+      "mJXMLIjaUsDl0FWAvRdW9bhXcFnhy4A5eAEq93vap-0": {
+        "feature": "connect",
+        "redirectPath": "/feishu",
+        "codeVerifier": "M_C07byHtyiir54lKKYkuU3KV_jhjzioGRWCTTNRWPE",
+        "createdAt": "2026-12-25T10:37:50.659Z",
+        "expiresAt": "2026-12-25T10:42:50.659Z",
+        "mode": "mock"
+      },
+      "SreKBeQrVOSoq1IyKtpTp-IKN7PH9wSkSDTZSczGUoA": {
+        "feature": "connect",
+        "redirectPath": "/feishu",
+        "codeVerifier": "g5QRPD23g_nMz1da1vzxEShCFLn9MIicLL5lv_IhRwc",
+        "createdAt": "2026-12-25T10:38:22.060Z",
+        "expiresAt": "2026-12-25T10:43:22.060Z",
+        "mode": "mock"
+      }
+    },
+    "audits": [
+      {
+        "id": "audit_my2u5teg_-TxHTg",
+        "at": "2026-12-25T10:16:41.751Z",
+        "action": "authorize_started",
+        "detail": "发起飞书授权（发送草稿审核）",
+        "feature": "draft_review",
+        "actor": "local"
+      },
+      {
+        "id": "audit_my2u5yve_MQzEug",
+        "at": "2026-12-25T10:16:48.842Z",
+        "action": "linked",
+        "detail": "飞书模拟授权成功，已绑定账号 张小明",
+        "feature": "connect",
+        "actor": "张小明"
+      },
+      {
+        "id": "audit_my2u5yy6_Vu8t1w",
+        "at": "2026-12-25T10:16:48.942Z",
+        "action": "action_sent",
+        "detail": "发送草稿审核：已向 张小明 发送草稿审核卡片（演示模式），请到飞书审批确认后再到公众号后台发表",
+        "feature": "draft_review",
+        "actor": "张小明"
+      },
+      {
+        "id": "audit_my2u63ar_HcY1ew",
+        "at": "2026-12-25T10:16:54.579Z",
+        "action": "action_sent",
+        "detail": "发送草稿审核：已向 张小明 发送草稿审核卡片（演示模式），请到飞书审批确认后再到公众号后台发表",
+        "feature": "draft_review",
+        "actor": "张小明"
+      },
+      {
+        "id": "audit_my2u751z_Yf5q2g",
+        "at": "2026-12-25T10:17:43.511Z",
+        "action": "unlink_requested",
+        "detail": "发起取消链接（user_requested）",
+        "feature": "connect",
+        "actor": "张小明"
+      },
+      {
+        "id": "audit_my2u752j_hDsWpA",
+        "at": "2026-12-25T10:17:43.530Z",
+        "action": "unlinked",
+        "detail": "已取消飞书链接，本地授权信息已清除",
+        "feature": "connect",
+        "actor": "local"
+      },
+      {
+        "id": "audit_my2uwdaz_Js3ibQ",
+        "at": "2026-12-25T10:37:20.602Z",
+        "action": "authorize_started",
+        "detail": "发起飞书授权（发送草稿审核）",
+        "feature": "draft_review",
+        "actor": "local"
+      },
+      {
+        "id": "audit_my2ux0hw_Pzy56g",
+        "at": "2026-12-25T10:37:50.659Z",
+        "action": "authorize_started",
+        "detail": "发起飞书授权（连接飞书账号）",
+        "feature": "connect",
+        "actor": "local"
+      },
+      {
+        "id": "audit_my2uxoq4_E99eyg",
+        "at": "2026-12-25T10:38:22.060Z",
+        "action": "authorize_started",
+        "detail": "发起飞书授权（连接飞书账号）",
+        "feature": "connect",
+        "actor": "local"
+      },
+      {
+        "id": "audit_my3mia0k_GBHYlg",
+        "at": "2026-12-25T23:30:12.404Z",
+        "action": "auth_required",
+        "detail": "未授权访问飞书功能「发送草稿审核」，已拦截并提示授权",
+        "feature": "draft_review",
+        "actor": "local"
+      }
+    ],
+    "actions": [
+      {
+        "id": "act_my2u5yy6_qpTsXA",
+        "feature": "draft_review",
+        "featureLabel": "发送草稿审核",
+        "draftId": "draft_my2u2e59_LVhKNg",
+        "status": "sent",
+        "mode": "mock",
+        "detail": "已向 张小明 发送草稿审核卡片（演示模式），请到飞书审批确认后再到公众号后台发表",
+        "externalId": "mock_ap_u-wmZTs",
+        "createdAt": "2026-12-25T10:16:48.942Z",
+        "createdBy": "张小明"
+      },
+      {
+        "id": "act_my2u63ar_YyjzEg",
+        "feature": "draft_review",
+        "featureLabel": "发送草稿审核",
+        "draftId": "draft_my2u2e59_LVhKNg",
+        "status": "sent",
+        "mode": "mock",
+        "detail": "已向 张小明 发送草稿审核卡片（演示模式），请到飞书审批确认后再到公众号后台发表",
+        "externalId": "mock_ap_NX6g6OA",
+        "createdAt": "2026-12-25T10:16:54.579Z",
+        "createdBy": "张小明"
+      }
+    ],
+    "revokeQueue": []
+  },
+  "scheduler": {
+    "lastScheduledDate": "2026-12-26",
+    "lastRunAt": "2026-12-25T23:30:12.537Z"
+  }
+}

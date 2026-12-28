@@ -12,7 +12,8 @@ web-tools/
     ├── mock-project/     # 调试文档中心（端口 8897）
     ├── commit-hub/       # GitLab 提交汇总中心（端口 8898）
     ├── json-parser/      # JSON 解析工具（端口 8899）
-    └── llm-radar/        # 中美大模型公司洞察（端口 8900）
+    ├── llm-radar/        # 中美大模型公司洞察（端口 8900）
+    └── wechat-agent/     # 公众号自动更新 Agent + 飞书协作（端口 8901）
 ```
 
 ## 启动命令
@@ -25,6 +26,9 @@ $env:Path = "E:\soft\work\nodejs;$env:Path"
 
 # 安装依赖
 npm install
+
+# 一条命令同时启动全部子项目（8896-8901）
+npm run dev:all
 
 # 启动默认子项目（apps/weknora-embed）
 npm run dev
@@ -43,6 +47,9 @@ npm run dev:json-parser
 
 # 启动中美大模型公司洞察（apps/llm-radar）
 npm run dev:llm-radar
+
+# 启动公众号自动更新 Agent + 飞书协作（apps/wechat-agent）
+npm run dev:wechat-agent
 
 # 构建所有子项目
 npm run build
@@ -64,11 +71,20 @@ npm run preview:json-parser
 # 预览 llm-radar 生产构建
 npm run preview:llm-radar
 
+# 预览 wechat-agent 生产构建
+npm run preview:wechat-agent
+
+# 运行 wechat-agent 生产服务（dist + API，Windows 常驻推荐）
+npm run start:wechat-agent
+
 # 运行 JSON 解析工具单元测试
 npm run test -w @web-tools/json-parser
 
 # 运行中美大模型洞察单元测试
 npm run test -w @web-tools/llm-radar
+
+# 运行公众号 Agent 单元/接口测试
+npm run test:wechat-agent
 ```
 
 启动后访问：
@@ -78,6 +94,7 @@ npm run test -w @web-tools/llm-radar
 - Commit Hub 提交汇总：`http://10.20.31.63:8898/`
 - JSON 解析工具：`http://10.20.31.63:8899/`
 - 中美大模型公司洞察（LLM Radar）：`http://10.20.31.63:8900/`
+- 公众号自动更新 Agent + 飞书协作：`http://10.20.31.63:8901/`（本地 `http://127.0.0.1:8901/`）
 
 ## 子项目说明
 
@@ -136,5 +153,18 @@ npm run test -w @web-tools/llm-radar
   - 手动刷新：顶部与动态面板均提供「刷新动态」按钮，展示按钮 spinner、顶部进度条、加载提示条，完成后更新行业动态并弹出结果 toast
   - 数据文件：`apps/llm-radar/public/data/llm-data.json` 与 `apps/llm-radar/public/data/news.json`，页脚提供可展开的数据来源链接；可配置 `VITE_NEWS_API_URL` 接入真实资讯接口
   - 单元测试：`npm run test -w @web-tools/llm-radar`（数据完整性、最新型号、国家分组、层级分布、基准排名准确性与工具函数）
+
+- `apps/wechat-agent`：公众号自动更新 Agent + 飞书协作
+  - 开发/预览端口：`8901`；技术栈 Vue 3 + Vue Router 4（Hash）+ Vite，后端为 Node 内置 `http` + Vite 中间件插件（无额外后端依赖）
+  - 完整方案文档：`apps/wechat-agent/docs/SOLUTION.md`（需求梳理、架构、授权状态机、前后端契约、技术选型、分步实施、测试验收与上线保障）；启动与配置见 `apps/wechat-agent/README.md`
+  - 核心页面：运行总览 `/`、选题库 `/topics`、草稿箱 `/drafts`、飞书集成 `/feishu`、设置 `/settings`、模拟飞书授权页 `/mock-feishu-authorize`
+  - 内容流水线：选题收集 → 权重筛选（热点 40% / 干货 40% / 情绪 20%）→ AI 写作 → 10 个标题打分 → 封面 SVG → 公众号兼容 HTML → 草稿箱 → 可选飞书审核
+  - 飞书授权：未授权调用飞书能力返回 409 `FEISHU_AUTH_REQUIRED`（文案「检测到你在使用飞书相关功能，请授权」），前端全局弹窗点击「去授权」跳转授权页，成功后自动恢复上次操作；「取消链接」确认后清除本地令牌并调用飞书撤销接口，失败进入补偿队列重试
+  - 公众号约束：只推草稿不自动群发；认证号群发每日 1 次；个人未认证订阅号 48001；公网 IP 需加入白名单（40164）；实时模式需配置 `WECHAT_COVER_URL`
+  - 双模式：未配置凭证时飞书/公众号/AI 写作自动使用演示模式（模拟授权页 + 本地草稿 + 模板写作），配置 `FEISHU_APP_ID`、`FEISHU_APP_SECRET`、`WECHAT_APP_ID`、`WECHAT_APP_SECRET`、`LLM_API_KEY` 后自动切换实时模式
+  - 数据与加密：本地数据 `apps/wechat-agent/data/store.json`（串行写队列 + 原子替换），飞书令牌 AES-256-GCM 加密存储且接口不回传；审计日志记录授权/拦截/取消链接/撤销补偿/能力调用
+  - Windows 部署：`npm run start:wechat-agent` 常驻；`apps/wechat-agent/scripts/install-task.ps1` 注册每天 07:30 的 Windows 任务计划程序（`run-daily.ps1` 自动检查并启动服务后调用生成接口）
+  - 凭证配置：自动读取 `apps/wechat-agent/.env`（模板 `.env.example`；`.env` 已 gitignore；已有非空环境变量优先），留空凭证保持演示模式，填写后重启自动切换实时模式
+  - 单元/接口测试：`npm run test:wechat-agent`（24 项：OAuth state 单次消费与过期、PKCE 授权 URL、实时回调与撤销补偿、取消链接幂等、权限守卫、公众号错误码映射、标题打分、定时计算、`.env` 解析与加载、接口闭环）
 
 后续新增子项目：在 `apps/` 下新建目录并提供独立 `package.json` 即可自动纳入 workspace。

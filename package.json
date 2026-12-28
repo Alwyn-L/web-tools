@@ -12,12 +12,20 @@
     "dev:commit-hub": "npm run dev -w @web-tools/commit-hub",
     "dev:json-parser": "npm run dev -w @web-tools/json-parser",
     "dev:llm-radar": "npm run dev -w @web-tools/llm-radar",
+    "dev:wechat-agent": "npm run dev -w @web-tools/wechat-agent",
+    "dev:all": "concurrently -k -n weknora,mock,commit,json,llm,wechat -c blue,green,yellow,cyan,magenta,white \"npm run dev:weknora-embed\" \"npm run dev:mock-project\" \"npm run dev:commit-hub\" \"npm run dev:json-parser\" \"npm run dev:llm-radar\" \"npm run dev:wechat-agent\"",
     "build": "npm run build --workspaces --if-present",
     "preview": "npm run preview -w @web-tools/weknora-embed",
     "preview:mock-project": "npm run preview -w @web-tools/mock-project",
     "preview:commit-hub": "npm run preview -w @web-tools/commit-hub",
     "preview:json-parser": "npm run preview -w @web-tools/json-parser",
     "preview:llm-radar": "npm run preview -w @web-tools/llm-radar",
+    "preview:wechat-agent": "npm run preview -w @web-tools/wechat-agent",
+    "start:wechat-agent": "npm run start -w @web-tools/wechat-agent",
+    "test:wechat-agent": "npm run test -w @web-tools/wechat-agent",
     "start": "npm run preview -w @web-tools/weknora-embed"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
   }
 }
