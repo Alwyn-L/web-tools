@@ -4,6 +4,17 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { buildWeeklyStats } from './weekly-stats.js'
 import { buildQuarterStats } from './quarter-stats.js'
+import {
+  SESSION_COOKIE_NAME,
+  SESSION_TTL_SECONDS,
+  buildClearSessionCookie,
+  buildSessionCookie,
+  createLoginRateLimiter,
+  createSessionToken,
+  parseCookies,
+  verifyPassword,
+  verifySessionToken
+} from './auth.js'
 
 const APP_ROOT = path.resolve(fileURLToPath(new URL('..', import.meta.url)))
 const CONFIG_FILE = process.env.COMMIT_HUB_CONFIG
@@ -21,12 +32,13 @@ class HttpError extends Error {
   }
 }
 
-function sendJson(res, statusCode, data) {
+function sendJson(res, statusCode, data, extraHeaders = {}) {
   const body = JSON.stringify(data)
   res.writeHead(statusCode, {
     'Content-Type': 'application/json; charset=utf-8',
     'Cache-Control': 'no-store',
-    'Content-Length': Buffer.byteLength(body)
+    'Content-Length': Buffer.byteLength(body),
+    ...extraHeaders
   })
   res.end(body)
 }
@@ -149,6 +161,10 @@ async function loadConfig() {
       .filter(Boolean)
   }
 
+  const password = String(
+    process.env.COMMIT_HUB_PASSWORD || fileConfig.password || ''
+  ).trim()
+
   const currentUser = normalizeConfiguredUser(
     process.env.COMMIT_HUB_USER_EMAIL || process.env.COMMIT_HUB_USER_NAME
       ? {
@@ -164,6 +180,7 @@ async function loadConfig() {
   return {
     gitlabUrl,
     token,
+    password,
     pollIntervalSeconds,
     maxPagesPerProject,
     projects,
@@ -716,6 +733,20 @@ function readJsonBody(req) {
   })
 }
 
+const loginLimiter = createLoginRateLimiter()
+
+function getClientKey(req) {
+  return req.socket?.remoteAddress || 'unknown'
+}
+
+function isAuthenticated(req, password) {
+  if (!password) {
+    return false
+  }
+  const cookies = parseCookies(req.headers.cookie)
+  return verifySessionToken(cookies[SESSION_COOKIE_NAME] || '', password)
+}
+
 function createCommitsApiMiddleware() {
   return async function commitsApiMiddleware(req, res, next) {
     if (!req.url) {
@@ -731,6 +762,89 @@ function createCommitsApiMiddleware() {
     const method = req.method || 'GET'
 
     try {
+      if (pathname === '/api/commits/auth/status' && method === 'GET') {
+        const config = await loadConfig()
+        const configured = Boolean(config.password)
+        sendJson(res, 200, {
+          ok: true,
+          data: {
+            authenticated: configured && isAuthenticated(req, config.password),
+            configured
+          }
+        })
+        return
+      }
+
+      if (pathname === '/api/commits/auth/login' && method === 'POST') {
+        const config = await loadConfig()
+        if (!config.password) {
+          throw new HttpError(
+            503,
+            `尚未配置访问密码，请在 ${CONFIG_RELATIVE_PATH} 中设置 password 或环境变量 COMMIT_HUB_PASSWORD`
+          )
+        }
+        const clientKey = getClientKey(req)
+        loginLimiter.cleanup()
+        const limit = loginLimiter.check(clientKey)
+        if (!limit.allowed) {
+          throw Object.assign(
+            new HttpError(
+              429,
+              `密码错误次数过多，请在 ${limit.retryAfterSeconds} 秒后重试`
+            ),
+            { headers: { 'Retry-After': String(limit.retryAfterSeconds) } }
+          )
+        }
+        const body = await readJsonBody(req)
+        const password = typeof body?.password === 'string' ? body.password : ''
+        if (!verifyPassword(password, config.password)) {
+          loginLimiter.fail(clientKey)
+          throw new HttpError(401, '访问密码错误')
+        }
+        loginLimiter.reset(clientKey)
+        const token = createSessionToken(config.password)
+        sendJson(
+          res,
+          200,
+          {
+            ok: true,
+            data: {
+              authenticated: true,
+              expiresInSeconds: SESSION_TTL_SECONDS
+            }
+          },
+          {
+            'Set-Cookie': buildSessionCookie(token)
+          }
+        )
+        return
+      }
+
+      if (pathname === '/api/commits/auth/logout' && method === 'POST') {
+        sendJson(
+          res,
+          200,
+          { ok: true, data: { authenticated: false } },
+          {
+            'Set-Cookie': buildClearSessionCookie()
+          }
+        )
+        return
+      }
+
+      // ingest 供外部钩子按 token 推送，其余接口均需登录后访问
+      if (pathname !== '/api/commits/ingest') {
+        const config = await loadConfig()
+        if (!isAuthenticated(req, config.password)) {
+          sendJson(res, 401, {
+            ok: false,
+            code: 'AUTH_REQUIRED',
+            error: '请先输入访问密码'
+          })
+          return
+        }
+      }
+
       if (pathname === '/api/commits/data' && method === 'GET') {
         sendJson(res, 200, { ok: true, data: await getData() })
         return
@@ -827,10 +941,16 @@ function createCommitsApiMiddleware() {
         console.error('[commit-hub]', err)
       }
       if (!res.headersSent) {
-        sendJson(res, statusCode, {
-          ok: false,
-          error: err.message || '服务异常'
-        })
+        sendJson(
+          res,
+          statusCode,
+          {
+            ok: false,
+            ...(err.code ? { code: err.code } : {}),
+            error: err.message || '服务异常'
+          },
+          err.headers || {}
+        )
       } else {
         res.end()
       }

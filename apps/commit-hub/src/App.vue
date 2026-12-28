@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import Icon from './components/Icon.vue'
 import { commitsApi } from './api.js'
 
@@ -106,6 +106,12 @@ const quarterYear = ref('')
 const quarterScope = ref('mine')
 const expandedQuarters = ref(new Set())
 const toast = ref(null)
+const authenticated = ref(false)
+const authChecking = ref(true)
+const loginPassword = ref('')
+const loginError = ref('')
+const loginSubmitting = ref(false)
+const loginInput = ref(null)
 let toastTimer = null
 let refreshTimer = null
 
@@ -532,6 +538,156 @@ function showToast(message, type = 'success') {
   }, 3200)
 }
 
+function stopRefreshTimer() {
+  if (refreshTimer) {
+    clearInterval(refreshTimer)
+    refreshTimer = null
+  }
+}
+
+function startRefreshTimer() {
+  stopRefreshTimer()
+  refreshTimer = setInterval(() => {
+    if (
+      authenticated.value &&
+      document.visibilityState === 'visible' &&
+      !syncing.value
+    ) {
+      loadData({ silent: true })
+      if (activeView.value === 'stats') {
+        loadStats({ silent: true })
+      }
+      if (activeView.value === 'quarters') {
+        loadQuarters({ silent: true })
+      }
+    }
+  }, 30000)
+}
+
+function resetDashboardState() {
+  data.value = { projects: [], commits: [], meta: defaultMeta() }
+  statsData.value = {
+    user: null,
+    summary: emptyStatsSummary(),
+    weeks: [],
+    message: ''
+  }
+  quarterData.value = {
+    user: null,
+    scope: 'mine',
+    year: new Date().getFullYear(),
+    years: [],
+    summary: emptyQuarterSummary(),
+    quarters: [],
+    message: ''
+  }
+  loading.value = true
+  statsLoading.value = true
+  quarterLoading.value = true
+  statsLoaded.value = false
+  quarterLoaded.value = false
+  statsError.value = ''
+  quarterError.value = ''
+  expandedWeeks.value = new Set()
+  expandedQuarters.value = new Set()
+  expandedKeys.value = new Set()
+  selectedProjectId.value = ''
+  activeView.value = 'stats'
+  quarterScope.value = 'mine'
+  quarterYear.value = ''
+}
+
+function showLogin(message = '') {
+  stopRefreshTimer()
+  authenticated.value = false
+  authChecking.value = false
+  resetDashboardState()
+  loginPassword.value = ''
+  loginError.value = message
+  nextTick(() => loginInput.value?.focus())
+}
+
+function handleUnauthorized(err) {
+  if (err?.status !== 401) {
+    return false
+  }
+  showLogin('登录已失效，请重新输入访问密码')
+  return true
+}
+
+async function loadInitialDashboard() {
+  statsLoaded.value = false
+  quarterLoaded.value = false
+  loading.value = true
+  statsLoading.value = true
+  quarterLoading.value = true
+  await Promise.all([loadData(), loadStats(), loadQuarters()])
+  startRefreshTimer()
+}
+
+async function checkAuth() {
+  authChecking.value = true
+  loginError.value = ''
+  try {
+    const result = await commitsApi.getAuthStatus()
+    if (result?.authenticated) {
+      authenticated.value = true
+      authChecking.value = false
+      await loadInitialDashboard()
+      return
+    }
+    authenticated.value = false
+    authChecking.value = false
+    resetDashboardState()
+    loginError.value =
+      result?.configured === false
+        ? '服务尚未配置访问密码，请在 apps/commit-hub/config/gitlab.json 中设置 password，或配置环境变量 COMMIT_HUB_PASSWORD。'
+        : ''
+  } catch (err) {
+    authenticated.value = false
+    authChecking.value = false
+    resetDashboardState()
+    loginError.value = err.message || '无法连接提交汇总服务'
+  }
+  nextTick(() => loginInput.value?.focus())
+}
+
+async function submitLogin() {
+  if (loginSubmitting.value) {
+    return
+  }
+  if (!loginPassword.value) {
+    loginError.value = '请输入访问密码'
+    nextTick(() => loginInput.value?.focus())
+    return
+  }
+  loginSubmitting.value = true
+  loginError.value = ''
+  try {
+    await commitsApi.login(loginPassword.value)
+    loginPassword.value = ''
+    authenticated.value = true
+    authChecking.value = false
+    await loadInitialDashboard()
+  } catch (err) {
+    loginError.value = err.message || '登录失败，请重试'
+    loginPassword.value = ''
+    nextTick(() => loginInput.value?.focus())
+  } finally {
+    loginSubmitting.value = false
+  }
+}
+
+async function logout() {
+  stopRefreshTimer()
+  try {
+    await commitsApi.logout()
+  } catch {
+    // 即使退出接口异常也回到登录页
+  }
+  showLogin('')
+}
+
 async function loadData({ silent = false } = {}) {
   if (!silent) {
     loading.value = true
@@ -547,6 +703,9 @@ async function loadData({ silent = false } = {}) {
     }
     return true
   } catch (err) {
+    if (handleUnauthorized(err)) {
+      return false
+    }
     if (!silent) {
       showToast(err.message, 'error')
     }
@@ -572,6 +731,9 @@ async function loadStats({ silent = false } = {}) {
     statsError.value = ''
     return true
   } catch (err) {
+    if (handleUnauthorized(err)) {
+      return false
+    }
     statsError.value = err.message || '加载统计数据失败'
     if (!silent) {
       showToast(statsError.value, 'error')
@@ -607,6 +769,9 @@ async function loadQuarters({ silent = false, resetExpand = false } = {}) {
     quarterError.value = ''
     return true
   } catch (err) {
+    if (handleUnauthorized(err)) {
+      return false
+    }
     quarterError.value = err.message || '加载季度统计失败'
     if (!silent) {
       showToast(quarterError.value, 'error')
@@ -708,7 +873,9 @@ async function syncNow() {
       showToast(`同步完成：新增 ${result.added} 条，更新 ${result.updated} 条`)
     }
   } catch (err) {
-    showToast(err.message, 'error')
+    if (!handleUnauthorized(err)) {
+      showToast(err.message, 'error')
+    }
   } finally {
     syncing.value = false
   }
@@ -741,34 +908,77 @@ function clearFilters() {
 }
 
 onMounted(() => {
-  loadData()
-  loadStats()
-  loadQuarters()
-  refreshTimer = setInterval(() => {
-    if (document.visibilityState === 'visible' && !syncing.value) {
-      loadData({ silent: true })
-      if (activeView.value === 'stats') {
-        loadStats({ silent: true })
-      }
-      if (activeView.value === 'quarters') {
-        loadQuarters({ silent: true })
-      }
-    }
-  }, 30000)
+  checkAuth()
 })
 
 onBeforeUnmount(() => {
   if (toastTimer) {
     clearTimeout(toastTimer)
   }
-  if (refreshTimer) {
-    clearInterval(refreshTimer)
-  }
+  stopRefreshTimer()
 })
 </script>
 
 <template>
-  <div class="app-shell">
+  <div v-if="!authenticated" class="login-page">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="brand-mark">
+          <Icon name="git" :size="24" />
+        </div>
+        <div class="brand-text">
+          <h1>Commit Hub</h1>
+          <p>项目提交汇总中心</p>
+        </div>
+      </div>
+
+      <div v-if="authChecking" class="login-checking">
+        <span class="spinner"></span>
+        <span>正在验证访问权限…</span>
+      </div>
+
+      <form v-else class="login-form" @submit.prevent="submitLogin">
+        <div class="login-heading">
+          <h2>请输入访问密码</h2>
+          <p>验证通过后才能查看项目、提交记录和统计数据</p>
+        </div>
+
+        <label class="login-field" for="commit-hub-password">
+          <span class="login-field-label">访问密码</span>
+          <div class="login-input-wrap">
+            <Icon name="lock" :size="16" class="login-input-icon" />
+            <input
+              id="commit-hub-password"
+              ref="loginInput"
+              v-model="loginPassword"
+              class="login-input"
+              type="password"
+              placeholder="请输入访问密码"
+              autocomplete="current-password"
+              :disabled="loginSubmitting"
+            />
+          </div>
+        </label>
+
+        <div v-if="loginError" class="login-error" role="alert">
+          <Icon name="alert" :size="15" />
+          <span>{{ loginError }}</span>
+        </div>
+
+        <button
+          class="btn btn-primary login-submit"
+          type="submit"
+          :disabled="loginSubmitting"
+        >
+          <span>{{ loginSubmitting ? '验证中…' : '进入系统' }}</span>
+        </button>
+      </form>
+
+      <p class="login-tip">仅授权成员可访问，登录状态保留 7 天</p>
+    </div>
+  </div>
+
+  <div v-else class="app-shell">
     <aside class="sidebar">
       <div class="brand">
         <div class="brand-mark">
@@ -927,6 +1137,10 @@ onBeforeUnmount(() => {
         <div class="footer-line">
           上次同步：{{ formatDateTime(meta.lastSyncedAt) }}
         </div>
+        <button class="logout-btn" type="button" @click="logout">
+          <Icon name="logout" :size="14" />
+          <span>退出登录</span>
+        </button>
       </footer>
     </aside>
 
@@ -2084,6 +2298,162 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+.login-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  width: 100%;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(47, 111, 237, 0.16), transparent 42%),
+    radial-gradient(circle at 88% 82%, rgba(93, 139, 255, 0.14), transparent 46%),
+    #f2f5fa;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 430px;
+  padding: 32px;
+  border: 1px solid #e3e9f2;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 22px 55px rgba(31, 51, 92, 0.13);
+}
+
+.login-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.login-brand .brand-mark {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+}
+
+.login-brand h1 {
+  margin: 0;
+  color: #1f2a3d;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.login-brand p {
+  margin: 2px 0 0;
+  color: #8f9caf;
+  font-size: 12px;
+}
+
+.login-heading h2 {
+  margin: 0 0 6px;
+  color: #1e293b;
+  font-size: 20px;
+  font-weight: 650;
+}
+
+.login-heading p {
+  margin: 0 0 22px;
+  color: #8f9caf;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.login-field {
+  display: block;
+  margin-bottom: 16px;
+}
+
+.login-field-label {
+  display: block;
+  margin-bottom: 8px;
+  color: #506077;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.login-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.login-input-icon {
+  position: absolute;
+  left: 14px;
+  color: #94a1b3;
+  pointer-events: none;
+}
+
+.login-input {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px 0 42px;
+  border: 1px solid #dbe3ef;
+  border-radius: 12px;
+  background: #f9fbfe;
+  color: #1e293b;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  transition:
+    border-color 0.16s ease,
+    background-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.login-input:focus {
+  border-color: #5584ff;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(47, 111, 237, 0.14);
+}
+
+.login-input:disabled {
+  opacity: 0.65;
+}
+
+.login-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border: 1px solid #f4dada;
+  border-radius: 10px;
+  background: #fef5f5;
+  color: #b93c3c;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.login-submit {
+  width: 100%;
+  height: 46px;
+  justify-content: center;
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+.login-tip {
+  margin: 16px 0 0;
+  color: #a0adbf;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.login-checking {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 26px 0 8px;
+  color: #7d8ca1;
+  font-size: 13px;
+}
+
 .app-shell {
   display: flex;
   height: 100%;
@@ -2285,6 +2655,33 @@ onBeforeUnmount(() => {
   white-space: nowrap;
   color: #a0adbf;
   font-size: 11px;
+}
+
+.logout-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  height: 32px;
+  margin-top: 6px;
+  border: 1px solid #e4eaf2;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #6b7b91;
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+  transition:
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease;
+}
+
+.logout-btn:hover {
+  border-color: #cdd8e8;
+  background: #f7f9fc;
+  color: #2f4159;
 }
 
 /* 工作区 */
@@ -3901,6 +4298,14 @@ onBeforeUnmount(() => {
 }
 
 @media (max-width: 860px) {
+  .login-page {
+    padding: 16px;
+  }
+
+  .login-card {
+    padding: 24px;
+  }
+
   .sidebar {
     width: 240px;
   }

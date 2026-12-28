@@ -22,6 +22,21 @@ async function request(url, options = {}) {
 }
 
 export const commitsApi = {
+  getAuthStatus() {
+    return request('/api/commits/auth/status')
+  },
+  login(password) {
+    return request('/api/commits/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password })
+    })
+  },
+  logout() {
+    return request('/api/commits/auth/logout', {
+      method: 'POST'
+    })
+  },
   getData() {
     return request('/api/commits/data')
   },

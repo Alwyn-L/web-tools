@@ -1,6 +1,7 @@
 {
   "gitlabUrl": "http://gitlab.example.com",
   "token": "glpat-xxxxxxxxxxxxxxxxxxxx",
+  "password": "请改成你的访问密码",
   "pollIntervalSeconds": 300,
   "maxPagesPerProject": 20,
   "currentUser": {
