@@ -62,7 +62,8 @@ test('跨月周：11/30 周一至 12/06 周日归属同一周，12/07 进入新�
         stats: { additions: 2, deletions: 2 }
       })
     ],
-    USER
+    USER,
+    { now: '2026-12-09T12:00:00+08:00' }
   )
   assert.equal(stats.weeks.length, 2)
   assert.equal(stats.weeks[0].rangeLabel, '2026-11-30 ~ 2026-12-06')
@@ -90,7 +91,8 @@ test('跨年周：2026-12-31 与 2027-01-02 同属 2026-12-28 ~ 2027-01-03', () 
         stats: { additions: 4, deletions: 1 }
       })
     ],
-    USER
+    USER,
+    { now: '2027-01-05T12:00:00+08:00' }
   )
   assert.equal(stats.weeks.length, 2)
   assert.equal(stats.weeks[0].rangeLabel, '2026-12-28 ~ 2027-01-03')
@@ -109,7 +111,8 @@ test('账号过滤：仅保留邮箱绑定的当前用户提交，排除其他�
       makeCommit({ hash: 'c3', authorEmail: 'zhangsan@other.com', authorName: '张三' }),
       makeCommit({ hash: 'c4', authorEmail: 'ZHANGSAN@EXAMPLE.COM' })
     ],
-    USER
+    USER,
+    { now: '2026-12-24T12:00:00+08:00' }
   )
   assert.equal(stats.user.matchBy, 'email')
   assert.equal(stats.summary.totalCommits, 2)
@@ -125,7 +128,8 @@ test('账号过滤：未绑定邮箱时按姓名精确匹配', () => {
       makeCommit({ hash: 'd1', authorName: '张三' }),
       makeCommit({ hash: 'd2', authorName: '李四' })
     ],
-    nameOnlyUser
+    nameOnlyUser,
+    { now: '2026-12-24T12:00:00+08:00' }
   )
   assert.equal(stats.user.matchBy, 'name')
   assert.equal(stats.summary.totalCommits, 1)
@@ -145,7 +149,8 @@ test('空白周：无提交的周也按时间顺序补齐，并带完整 7 天�
         stats: { additions: 9, deletions: 3 }
       })
     ],
-    USER
+    USER,
+    { now: '2026-12-30T12:00:00+08:00' }
   )
   assert.equal(stats.weeks.length, 4)
   assert.deepEqual(
@@ -193,7 +198,8 @@ test('每周统计维度：提交数、每日分布、代码量增减与项目�
         stats: { additions: 30, deletions: 7 }
       })
     ],
-    USER
+    USER,
+    { now: '2026-12-24T12:00:00+08:00' }
   )
   const week = stats.weeks[0]
   assert.equal(week.rangeLabel, '2026-12-21 ~ 2026-12-27')
@@ -244,7 +250,8 @@ test('过滤 Merge branch 分支合并提交，普通提交保留', () => {
         stats: { additions: 20, deletions: 3 }
       })
     ],
-    USER
+    USER,
+    { now: '2026-12-24T12:00:00+08:00' }
   )
   assert.equal(stats.summary.totalCommits, 1)
   assert.equal(stats.summary.additions, 20)
@@ -252,4 +259,51 @@ test('过滤 Merge branch 分支合并提交，普通提交保留', () => {
   const week = stats.weeks[0]
   assert.equal(week.commitCount, 1)
   assert.equal(week.projects[0].commits[0].title, 'feat: 合并分支后的业务功能')
+})
+
+test('当前周无提交时仍保留本周卡片，并标记为当前周空白周', () => {
+  const stats = buildWeeklyStats(
+    [
+      makeCommit({
+        hash: 'g1',
+        committedAt: '2026-12-23T10:00:00+08:00',
+        stats: { additions: 8, deletions: 2 }
+      })
+    ],
+    USER,
+    { now: '2026-12-28T10:00:00+08:00' }
+  )
+  assert.equal(stats.weeks.length, 2)
+  const currentWeek = stats.weeks[1]
+  assert.equal(currentWeek.rangeLabel, '2026-12-28 ~ 2027-01-03')
+  assert.equal(currentWeek.isCurrentWeek, true)
+  assert.equal(currentWeek.isBlank, true)
+  assert.equal(currentWeek.commitCount, 0)
+  assert.equal(currentWeek.daily.length, 7)
+  assert.ok(currentWeek.daily.every((day) => day.commitCount === 0))
+  assert.equal(stats.summary.currentWeekCommits, 0)
+  assert.equal(stats.summary.totalCommits, 1)
+  assert.equal(stats.summary.activeWeeks, 1)
+  assert.equal(stats.summary.blankWeeks, 1)
+})
+
+test('当前周已有提交时不会重复追加周卡片', () => {
+  const stats = buildWeeklyStats(
+    [
+      makeCommit({
+        hash: 'h1',
+        committedAt: '2026-12-28T09:30:00+08:00',
+        stats: { additions: 5, deletions: 1 }
+      })
+    ],
+    USER,
+    { now: '2026-12-28T10:00:00+08:00' }
+  )
+  assert.equal(stats.weeks.length, 1)
+  const currentWeek = stats.weeks[0]
+  assert.equal(currentWeek.rangeLabel, '2026-12-28 ~ 2027-01-03')
+  assert.equal(currentWeek.isCurrentWeek, true)
+  assert.equal(currentWeek.isBlank, false)
+  assert.equal(currentWeek.commitCount, 1)
+  assert.equal(stats.summary.currentWeekCommits, 1)
 })

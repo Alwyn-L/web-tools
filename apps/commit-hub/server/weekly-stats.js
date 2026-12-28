@@ -148,7 +148,7 @@ function safeNumber(value) {
   return Number.isFinite(number) ? number : 0
 }
 
-export function buildWeeklyStats(rawCommits, rawUser) {
+export function buildWeeklyStats(rawCommits, rawUser, options = {}) {
   const matcher = normalizeUserMatcher(rawUser)
   const summary = emptySummary()
 
@@ -160,7 +160,9 @@ export function buildWeeklyStats(rawCommits, rawUser) {
     }
   }
 
-  const currentWeekKey = formatDate(startOfNaturalWeek(new Date()))
+  const now = toValidDate(options.now) || new Date()
+  const currentMonday = startOfNaturalWeek(now)
+  const currentWeekKey = formatDate(currentMonday)
   const weekBuckets = new Map()
   const allProjects = new Map()
   let totalAdditions = 0
@@ -224,7 +226,11 @@ export function buildWeeklyStats(rawCommits, rawUser) {
 
   const sortedKeys = [...weekBuckets.keys()].sort()
   const firstMonday = weekBuckets.get(sortedKeys[0]).monday
-  const lastMonday = weekBuckets.get(sortedKeys[sortedKeys.length - 1]).monday
+  const lastCommittedMonday = weekBuckets.get(sortedKeys[sortedKeys.length - 1]).monday
+  const lastMonday =
+    currentMonday.getTime() > lastCommittedMonday.getTime()
+      ? currentMonday
+      : lastCommittedMonday
   const weeks = []
 
   for (

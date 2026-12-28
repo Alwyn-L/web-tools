@@ -1265,7 +1265,11 @@ onBeforeUnmount(() => {
                         </div>
                       </div>
                       <div v-else class="week-empty-note">
-                        本周无本账号提交记录
+                        {{
+                          week.isCurrentWeek
+                            ? '本周无本账号提交记录'
+                            : '该周无本账号提交记录'
+                        }}
                       </div>
 
                       <div v-if="week.projects.length" class="week-section">
