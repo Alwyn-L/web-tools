@@ -58,6 +58,14 @@ export const docsApi = {
   getFile(path) {
     return request(`/api/docs/file?path=${encodeURIComponent(path)}`)
   },
+  getClassifiedTree() {
+    return request('/api/docs/classified/tree')
+  },
+  getClassifiedFile(path) {
+    return request(
+      `/api/docs/classified/file?path=${encodeURIComponent(path)}`
+    )
+  },
   verifyAdmin(token) {
     return request('/api/docs/admin/verify', {
       method: 'POST',

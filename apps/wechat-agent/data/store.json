@@ -2,7 +2,7 @@
   "version": 1,
   "meta": {
     "createdAt": "2026-12-25T10:13:34.073Z",
-    "updatedAt": "2026-12-25T23:30:12.537Z"
+    "updatedAt": "2026-12-28T23:30:03.493Z"
   },
   "settings": {
     "scheduleTime": "07:30",
@@ -109,9 +109,9 @@
       "source": "公众号常青选题库",
       "baseScore": 93,
       "publishedAt": "2026-12-22",
-      "used": false,
-      "usedAt": null,
-      "usedDraftId": null
+      "used": true,
+      "usedAt": "2026-12-28T23:30:02.955Z",
+      "usedDraftId": "draft_my7wtmq3_nfPl5A"
     },
     {
       "id": "topic-practical-ip",
@@ -660,6 +660,168 @@
       "warnings": [],
       "createdAt": "2026-12-25T23:30:11.991Z",
       "updatedAt": "2026-12-25T23:30:12.195Z"
+    },
+    {
+      "id": "draft_my7wtmq3_nfPl5A",
+      "runId": "run_my7wtm3w_91XsEw",
+      "title": "公众号选题没流量这 7 个标题模板直接套：普通人能抓住的 3 个机会",
+      "titleCandidates": [
+        {
+          "id": "title-1",
+          "text": "公众号选题没流量这 7 个标题模板直接套（附 3 个可直接套用的模板）",
+          "score": 55,
+          "reasons": [
+            "包含具体数字",
+            "触发好奇或痛点",
+            "标题偏长，可能被截断"
+          ]
+        },
+        {
+          "id": "title-2",
+          "text": "我试了 7 天：公众号选题没流量这 7 个标题模板直接套，结论和你想的不一样",
+          "score": 55,
+          "reasons": [
+            "包含具体数字",
+            "触发好奇或痛点",
+            "标题偏长，可能被截断"
+          ]
+        },
+        {
+          "id": "title-3",
+          "text": "别再踩坑了：公众号选题没流量这 7 个标题模板直接套，一篇讲透",
+          "score": 55,
+          "reasons": [
+            "包含具体数字",
+            "触发好奇或痛点",
+            "标题偏长，可能被截断"
+          ]
+        },
+        {
+          "id": "title-4",
+          "text": "公众号选题没流量这 7 个标题模板直接套：普通人能抓住的 3 个机会",
+          "score": 85,
+          "reasons": [
+            "包含具体数字",
+            "命中具体人群标签",
+            "明确利益点",
+            "触发好奇或痛点",
+            "标题偏长，可能被截断"
+          ]
+        },
+        {
+          "id": "title-5",
+          "text": "2026 最新：公众号选题没流量这 7 个标题模板直接套，看完少走 2 年弯路",
+          "score": 55,
+          "reasons": [
+            "包含具体数字",
+            "触发好奇或痛点",
+            "标题偏长，可能被截断"
+          ]
+        },
+        {
+          "id": "title-6",
+          "text": "公众号选题没流量这 7 个标题模板直接套，为什么现在必须看懂？",
+          "score": 55,
+          "reasons": [
+            "包含具体数字",
+            "触发好奇或痛点",
+            "标题偏长，可能被截断"
+          ]
+        },
+        {
+          "id": "title-7",
+          "text": "实测 公众号选题没流量这 7 个标题模板直接套：3 个工具 + 1 套流程，效率翻倍",
+          "score": 70,
+          "reasons": [
+            "包含具体数字",
+            "明确利益点",
+            "触发好奇或痛点",
+            "标题偏长，可能被截断"
+          ]
+        },
+        {
+          "id": "title-8",
+          "text": "从 0 到 1 拆解：公众号选题没流量这 7 个标题模板直接套，建议收藏",
+          "score": 70,
+          "reasons": [
+            "包含具体数字",
+            "明确利益点",
+            "触发好奇或痛点",
+            "标题偏长，可能被截断"
+          ]
+        },
+        {
+          "id": "title-9",
+          "text": "公众号选题没流量这 7 个标题模板直接套？先看完这 5 个真相",
+          "score": 55,
+          "reasons": [
+            "包含具体数字",
+            "触发好奇或痛点",
+            "标题偏长，可能被截断"
+          ]
+        },
+        {
+          "id": "title-10",
+          "text": "AI 时代生存指南：公众号选题没流量这 7 个标题模板直接套",
+          "score": 70,
+          "reasons": [
+            "包含具体数字",
+            "触发好奇或痛点",
+            "长度适合公众号列表展示"
+          ]
+        }
+      ],
+      "chosenTitleId": "title-4",
+      "titleScore": 85,
+      "digest": "干货避坑｜数字 + 结果、悬念 + 反转、身份 + 警告等模板，附 2026 年实测案例。",
+      "sections": [
+        {
+          "heading": "为什么这件事值得现在看",
+          "paragraphs": [
+            "过去一周，围绕「公众号选题没流量？这 7 个标题模板直接套」的讨论明显升温。数字 + 结果、悬念 + 反转、身份 + 警告等模板，附 2026 年实测案例。",
+            "对大多数读者来说，真正重要的不是新闻本身，而是它会不会改变你的工作方式、收入结构或内容选题。"
+          ]
+        },
+        {
+          "heading": "3 个关键变化",
+          "paragraphs": [
+            "第一，能力门槛正在从“会用工具”转向“能定义问题并验收结果”。同样一句指令，能否拆成可验证的步骤，决定了产出质量。",
+            "第二，成本结构发生变化。模型调用、内容生产与审核流程都可以被编排，但低质量自动化的代价也在放大。",
+            "第三，人工审核仍然是性价比最高的一步。尤其在公众号场景，标题、封面与事实核查建议保留人工确认。"
+          ]
+        },
+        {
+          "heading": "给你的可执行清单",
+          "paragraphs": [
+            "1. 固定每天 30 分钟，把重复劳动列出来并标出可自动化的部分。",
+            "2. 先做一个最小闭环：抓取选题 → 生成初稿 → 人工审核 → 存草稿箱。",
+            "3. 把审核与通知接入团队常用工具，例如飞书审批与消息卡片。"
+          ]
+        }
+      ],
+      "cta": "如果这篇内容对你有帮助，欢迎点个「在看」或转发给同样在做内容的朋友；星标公众号，明天继续更新。",
+      "contentHtml": "<section style=\"max-width: 680px; margin: 0 auto; padding: 8px 4px; font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;\">\n  <p style=\"margin: 0 0 6px; font-size: 12px; letter-spacing: 0.08em; color: #1f9d74;\">干货避坑</p>\n  <h1 style=\"margin: 0 0 12px; font-size: 24px; line-height: 1.4; font-weight: 750; color: #121417;\">公众号选题没流量这 7 个标题模板直接套：普通人能抓住的 3 个机会</h1>\n  <p style=\"margin: 0 0 18px; padding: 10px 12px; background: #f3f7f5; border-left: 3px solid #1f9d74; font-size: 13px; line-height: 1.7; color: #4a5568;\">干货避坑｜数字 + 结果、悬念 + 反转、身份 + 警告等模板，附 2026 年实测案例。</p>\n  \n    <section style=\"margin: 0 0 22px;\">\n      <h2 style=\"margin: 0 0 10px; font-size: 18px; font-weight: 700; line-height: 1.5; color: #1b1f2a;\">为什么这件事值得现在看</h2>\n      <p style=\"margin: 0 0 10px; font-size: 15px; line-height: 1.85; color: #333a4a;\">过去一周，围绕「公众号选题没流量？这 7 个标题模板直接套」的讨论明显升温。数字 + 结果、悬念 + 反转、身份 + 警告等模板，附 2026 年实测案例。</p>\n      <p style=\"margin: 0 0 10px; font-size: 15px; line-height: 1.85; color: #333a4a;\">对大多数读者来说，真正重要的不是新闻本身，而是它会不会改变你的工作方式、收入结构或内容选题。</p>\n    </section>\n    <section style=\"margin: 0 0 22px;\">\n      <h2 style=\"margin: 0 0 10px; font-size: 18px; font-weight: 700; line-height: 1.5; color: #1b1f2a;\">3 个关键变化</h2>\n      <p style=\"margin: 0 0 10px; font-size: 15px; line-height: 1.85; color: #333a4a;\">第一，能力门槛正在从“会用工具”转向“能定义问题并验收结果”。同样一句指令，能否拆成可验证的步骤，决定了产出质量。</p>\n      <p style=\"margin: 0 0 10px; font-size: 15px; line-height: 1.85; color: #333a4a;\">第二，成本结构发生变化。模型调用、内容生产与审核流程都可以被编排，但低质量自动化的代价也在放大。</p>\n      <p style=\"margin: 0 0 10px; font-size: 15px; line-height: 1.85; color: #333a4a;\">第三，人工审核仍然是性价比最高的一步。尤其在公众号场景，标题、封面与事实核查建议保留人工确认。</p>\n    </section>\n    <section style=\"margin: 0 0 22px;\">\n      <h2 style=\"margin: 0 0 10px; font-size: 18px; font-weight: 700; line-height: 1.5; color: #1b1f2a;\">给你的可执行清单</h2>\n      <p style=\"margin: 0 0 10px; font-size: 15px; line-height: 1.85; color: #333a4a;\">1. 固定每天 30 分钟，把重复劳动列出来并标出可自动化的部分。</p>\n      <p style=\"margin: 0 0 10px; font-size: 15px; line-height: 1.85; color: #333a4a;\">2. 先做一个最小闭环：抓取选题 → 生成初稿 → 人工审核 → 存草稿箱。</p>\n      <p style=\"margin: 0 0 10px; font-size: 15px; line-height: 1.85; color: #333a4a;\">3. 把审核与通知接入团队常用工具，例如飞书审批与消息卡片。</p>\n    </section>\n  <section style=\"margin: 26px 0 0; padding: 14px 16px; border-radius: 10px; background: #f5f7fb;\">\n    <p style=\"margin: 0; font-size: 14px; line-height: 1.8; color: #2b3445;\">如果这篇内容对你有帮助，欢迎点个「在看」或转发给同样在做内容的朋友；星标公众号，明天继续更新。</p>\n  </section>\n  <p style=\"margin: 18px 0 0; font-size: 12px; line-height: 1.7; color: #8a93a6;\">选题来源：公众号常青选题库 · 本文由 AI 生成并经人工审核后发布</p>\n</section>",
+      "coverSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"900\" height=\"383\" viewBox=\"0 0 900 383\">\n  <defs>\n    <linearGradient id=\"bg\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#102a43\"/>\n      <stop offset=\"1\" stop-color=\"#1f9d74\"/>\n    </linearGradient>\n  </defs>\n  <rect width=\"900\" height=\"383\" rx=\"24\" fill=\"url(#bg)\"/>\n  <circle cx=\"760\" cy=\"86\" r=\"150\" fill=\"#ffffff\" opacity=\"0.08\"/>\n  <circle cx=\"820\" cy=\"300\" r=\"110\" fill=\"#ffffff\" opacity=\"0.06\"/>\n  <rect x=\"48\" y=\"52\" width=\"176\" height=\"38\" rx=\"19\" fill=\"#ffffff\" opacity=\"0.16\"/>\n  <text x=\"136\" y=\"77\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"600\" fill=\"#ffffff\" font-family=\"'PingFang SC','Microsoft YaHei',sans-serif\">干货避坑</text>\n  <text x=\"48\" y=\"190\" font-size=\"38\" font-weight=\"700\" fill=\"#ffffff\" font-family=\"'PingFang SC','Microsoft YaHei',sans-serif\">公众号选题没流量这 7 个标</text>\n  <text x=\"48\" y=\"246\" font-size=\"38\" font-weight=\"700\" fill=\"#ffffff\" font-family=\"'PingFang SC','Microsoft YaHei',sans-serif\">题模板直接套：普通人能抓住的</text>\n  <text x=\"48\" y=\"302\" font-size=\"38\" font-weight=\"700\" fill=\"#ffffff\" font-family=\"'PingFang SC','Microsoft YaHei',sans-serif\"> 3 个机会</text>\n  <text x=\"48\" y=\"340\" font-size=\"18\" fill=\"#ffffff\" opacity=\"0.78\" font-family=\"'PingFang SC','Microsoft YaHei',sans-serif\">公众号常青选题库 · 每日更新</text>\n</svg>",
+      "generator": "mock",
+      "topicId": "topic-practical-prompt",
+      "topicSnapshot": {
+        "title": "公众号选题没流量？这 7 个标题模板直接套",
+        "category": "practical",
+        "source": "公众号常青选题库"
+      },
+      "status": "pushed",
+      "wechat": {
+        "mode": "mock",
+        "mediaId": "mock_media_GxKw3hlHsYyy6SGe",
+        "thumbMediaId": "mock_thumb_HiajDIsJ_znG",
+        "pushedAt": "2026-12-28T23:30:03.156Z",
+        "warning": "当前为演示模式（未配置公众号 AppID/AppSecret），草稿仅保存在本地，不会真正写入公众号草稿箱。"
+      },
+      "feishuReview": null,
+      "publishedAt": null,
+      "warnings": [],
+      "createdAt": "2026-12-28T23:30:02.955Z",
+      "updatedAt": "2026-12-28T23:30:03.156Z"
     }
   ],
   "runs": [
@@ -901,6 +1063,87 @@
         "飞书未授权，已跳过审核通知；授权后可在草稿箱手动发送"
       ],
       "error": null
+    },
+    {
+      "id": "run_my7wtm3w_91XsEw",
+      "trigger": "scheduled",
+      "status": "success",
+      "startedAt": "2026-12-28T23:30:02.156Z",
+      "finishedAt": "2026-12-28T23:30:03.493Z",
+      "steps": [
+        {
+          "id": "collect",
+          "label": "选题收集",
+          "status": "success",
+          "detail": "选题库共 10 个候选，来源均为可追溯公开信息",
+          "startedAt": "2026-12-28T23:30:02.218Z",
+          "finishedAt": "2026-12-28T23:30:02.291Z"
+        },
+        {
+          "id": "select",
+          "label": "选题筛选",
+          "status": "success",
+          "detail": "选中「公众号选题没流量？这 7 个标题模板直接套」（practical，加权分 93）；权重：热点 40 / 干货 40 / 情绪 20",
+          "startedAt": "2026-12-28T23:30:02.359Z",
+          "finishedAt": "2026-12-28T23:30:02.422Z"
+        },
+        {
+          "id": "write",
+          "label": "AI 写作",
+          "status": "success",
+          "detail": "演示模式模板生成：3 个小节，摘要 45 字",
+          "startedAt": "2026-12-28T23:30:02.490Z",
+          "finishedAt": "2026-12-28T23:30:02.565Z"
+        },
+        {
+          "id": "titles",
+          "label": "标题打分",
+          "status": "success",
+          "detail": "10 个候选，最高分 85 分《公众号选题没流量这 7 个标题模板直接套：普通人能抓住的 3 个机会》",
+          "startedAt": "2026-12-28T23:30:02.630Z",
+          "finishedAt": "2026-12-28T23:30:02.696Z"
+        },
+        {
+          "id": "cover",
+          "label": "封面生成",
+          "status": "success",
+          "detail": "已生成 900×383 公众号封面预览（SVG 内联样式）",
+          "startedAt": "2026-12-28T23:30:02.760Z",
+          "finishedAt": "2026-12-28T23:30:02.820Z"
+        },
+        {
+          "id": "render",
+          "label": "排版渲染",
+          "status": "success",
+          "detail": "已生成公众号兼容 HTML（2619 字符）并保存草稿 draft_my7wtmq3_nfPl5A",
+          "startedAt": "2026-12-28T23:30:02.887Z",
+          "finishedAt": "2026-12-28T23:30:03.024Z"
+        },
+        {
+          "id": "push",
+          "label": "推送公众号草稿箱",
+          "status": "success",
+          "detail": "演示模式：media_id=mock_media_GxKw3hlHsYyy6SGe；当前为演示模式（未配置公众号 AppID/AppSecret），草稿仅保存在本地，不会真正写入公众号草稿箱。",
+          "startedAt": "2026-12-28T23:30:03.085Z",
+          "finishedAt": "2026-12-28T23:30:03.224Z"
+        },
+        {
+          "id": "notify",
+          "label": "飞书审核通知",
+          "status": "skipped",
+          "detail": "检测到飞书未授权，已跳过通知；可点击「发送飞书审核」触发授权",
+          "startedAt": "2026-12-28T23:30:03.300Z",
+          "finishedAt": "2026-12-28T23:30:03.404Z"
+        }
+      ],
+      "draftId": "draft_my7wtmq3_nfPl5A",
+      "topicId": "topic-practical-prompt",
+      "title": "公众号选题没流量这 7 个标题模板直接套：普通人能抓住的 3 个机会",
+      "generator": "mock",
+      "warnings": [
+        "飞书未授权，已跳过审核通知；授权后可在草稿箱手动发送"
+      ],
+      "error": null
     }
   ],
   "feishu": {
@@ -1011,6 +1254,14 @@
         "detail": "未授权访问飞书功能「发送草稿审核」，已拦截并提示授权",
         "feature": "draft_review",
         "actor": "local"
+      },
+      {
+        "id": "audit_my7wtn10_k887NA",
+        "at": "2026-12-28T23:30:03.348Z",
+        "action": "auth_required",
+        "detail": "未授权访问飞书功能「发送草稿审核」，已拦截并提示授权",
+        "feature": "draft_review",
+        "actor": "local"
       }
     ],
     "actions": [
@@ -1042,7 +1293,7 @@
     "revokeQueue": []
   },
   "scheduler": {
-    "lastScheduledDate": "2026-12-26",
-    "lastRunAt": "2026-12-25T23:30:12.537Z"
+    "lastScheduledDate": "2026-12-29",
+    "lastRunAt": "2026-12-28T23:30:03.493Z"
   }
 }

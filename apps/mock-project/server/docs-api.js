@@ -5,6 +5,8 @@ import { fileURLToPath } from 'node:url'
 import { ADMIN_TOKEN } from './admin-config.js'
 
 const DOCS_ROOT = path.resolve(fileURLToPath(new URL('../docs', import.meta.url)))
+const CLASSIFIED_FOLDER_NAME = '密级文档'
+const CLASSIFIED_ROOT = path.join(DOCS_ROOT, CLASSIFIED_FOLDER_NAME)
 const MAX_BODY_BYTES = 5 * 1024 * 1024
 const INVALID_SEGMENT = /[<>:"|?*\u0000-\u001f]/
 
@@ -79,12 +81,28 @@ function normalizeRelativePath(input, { allowEmpty = false } = {}) {
   return segments.join('/')
 }
 
-function resolveInside(relativePath) {
-  const absolutePath = path.resolve(DOCS_ROOT, ...relativePath.split('/'))
-  if (absolutePath !== DOCS_ROOT && !absolutePath.startsWith(DOCS_ROOT + path.sep)) {
+function resolveInside(relativePath, root = DOCS_ROOT) {
+  const absolutePath = path.resolve(root, ...relativePath.split('/'))
+  if (absolutePath !== root && !absolutePath.startsWith(root + path.sep)) {
     throw new HttpError(400, '非法路径')
   }
   return absolutePath
+}
+
+function isClassifiedPath(relativePath) {
+  return (
+    relativePath === CLASSIFIED_FOLDER_NAME ||
+    relativePath.startsWith(`${CLASSIFIED_FOLDER_NAME}/`)
+  )
+}
+
+function forbidClassifiedPath(relativePath) {
+  if (isClassifiedPath(relativePath)) {
+    throw new HttpError(
+      403,
+      '密级文档仅支持通过 /classified 路径只读查看，主界面不可访问或修改'
+    )
+  }
 }
 
 function ensureMarkdownExtension(relativePath) {
@@ -100,7 +118,15 @@ async function ensureDocsRoot() {
   await fs.mkdir(DOCS_ROOT, { recursive: true })
 }
 
-async function readTree() {
+async function ensureClassifiedRoot() {
+  await fs.mkdir(CLASSIFIED_ROOT, { recursive: true })
+}
+
+async function readTree(
+  rootDir = DOCS_ROOT,
+  rootName = '文档库',
+  { hideClassified = false } = {}
+) {
   async function walk(absoluteDir, relativeDir) {
     let entries
     try {
@@ -116,6 +142,14 @@ async function readTree() {
     const docs = []
     for (const entry of entries) {
       if (entry.name.startsWith('.')) {
+        continue
+      }
+      if (
+        hideClassified &&
+        !relativeDir &&
+        entry.isDirectory() &&
+        entry.name === CLASSIFIED_FOLDER_NAME
+      ) {
         continue
       }
       const relativePath = relativeDir ? `${relativeDir}/${entry.name}` : entry.name
@@ -146,8 +180,8 @@ async function readTree() {
     return [...folders, ...docs]
   }
 
-  const children = await walk(DOCS_ROOT, '')
-  return { name: '文档库', path: '', children }
+  const children = await walk(rootDir, '')
+  return { name: rootName, path: '', children }
 }
 
 async function countMarkdownFiles(absoluteDir) {
@@ -217,8 +251,49 @@ function createDocsApiMiddleware() {
     try {
       await ensureDocsRoot()
 
+      if (pathname === '/api/docs/classified/tree' && method === 'GET') {
+        await ensureClassifiedRoot()
+        const tree = await readTree(CLASSIFIED_ROOT, CLASSIFIED_FOLDER_NAME)
+        sendJson(res, 200, { ok: true, data: tree })
+        return
+      }
+
+      if (pathname === '/api/docs/classified/file' && method === 'GET') {
+        const relativePath = ensureMarkdownExtension(
+          normalizeRelativePath(url.searchParams.get('path'))
+        )
+        const absolutePath = resolveInside(relativePath, CLASSIFIED_ROOT)
+
+        let content
+        try {
+          content = await fs.readFile(absolutePath, 'utf8')
+        } catch (err) {
+          if (err.code === 'ENOENT') {
+            throw new HttpError(404, '密级文档不存在')
+          }
+          throw err
+        }
+        const stat = await fs.stat(absolutePath)
+        sendJson(res, 200, {
+          ok: true,
+          data: {
+            path: relativePath,
+            name: displayDocName(relativePath),
+            content,
+            mtime: stat.mtimeMs
+          }
+        })
+        return
+      }
+
+      if (pathname.startsWith('/api/docs/classified/')) {
+        throw new HttpError(405, '密级文档仅支持只读查看，禁止修改')
+      }
+
       if (pathname === '/api/docs/tree' && method === 'GET') {
-        const tree = await readTree()
+        const tree = await readTree(DOCS_ROOT, '文档库', {
+          hideClassified: true
+        })
         sendJson(res, 200, { ok: true, data: tree })
         return
       }
@@ -235,6 +310,7 @@ function createDocsApiMiddleware() {
         const relativePath = ensureMarkdownExtension(
           normalizeRelativePath(url.searchParams.get('path'))
         )
+        forbidClassifiedPath(relativePath)
         const absolutePath = resolveInside(relativePath)
 
         let content
@@ -265,6 +341,7 @@ function createDocsApiMiddleware() {
         const relativePath = ensureMarkdownExtension(
           normalizeRelativePath(body.path)
         )
+        forbidClassifiedPath(relativePath)
         const absolutePath = resolveInside(relativePath)
         await fs.mkdir(path.dirname(absolutePath), { recursive: true })
         const content = typeof body.content === 'string' ? body.content : ''
@@ -285,6 +362,7 @@ function createDocsApiMiddleware() {
         requireAdmin(req)
         const body = await readJsonBody(req)
         const relativePath = normalizeRelativePath(body.path)
+        forbidClassifiedPath(relativePath)
         const absolutePath = resolveInside(relativePath)
         await fs.mkdir(absolutePath, { recursive: true })
         sendJson(res, 200, { ok: true, data: { path: relativePath } })
@@ -299,6 +377,7 @@ function createDocsApiMiddleware() {
         if (newName.includes('/')) {
           throw new HttpError(400, '目录名称不能包含斜杠')
         }
+        forbidClassifiedPath(relativePath)
 
         const absolutePath = resolveInside(relativePath)
         let stat
@@ -320,6 +399,7 @@ function createDocsApiMiddleware() {
         const newRelativePath = parentRelativePath
           ? `${parentRelativePath}/${newName}`
           : newName
+        forbidClassifiedPath(newRelativePath)
 
         if (newRelativePath === relativePath) {
           sendJson(res, 200, { ok: true, data: { path: relativePath } })
@@ -349,6 +429,7 @@ function createDocsApiMiddleware() {
       if (pathname === '/api/docs/node' && method === 'DELETE') {
         requireAdmin(req)
         const relativePath = normalizeRelativePath(url.searchParams.get('path'))
+        forbidClassifiedPath(relativePath)
         const absolutePath = resolveInside(relativePath)
 
         let stat
